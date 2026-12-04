@@ -9,10 +9,47 @@ import { observatoireDevPlugin } from './src/server/observatoire.mjs';
 import { dateArticle, dateISO } from './src/lib/editorial.mjs';
 import articles from './src/data/articles.json' with { type: 'json' };
 
+
+// Anciennes adresses du site v1 (fichiers .html) : redirection vers les pages actuelles,
+// pour conserver les liens entrants et retirer les 404 de la Search Console.
+const ANCIENNES = {
+  // index.html : déjà servi par GitHub Pages (même fichier que la page d'accueil).
+  'blog.html': '/actualites/', 'espace-client.html': '/espace-client/',
+  'espace-mandataire.html': '/espace-mandataire/', 'mentions-legales.html': '/mentions-legales/',
+  'politique-de-confidentialite.html': '/politique-de-confidentialite/', 'cgu.html': '/cgu/',
+  'expertise-estate.html': '/expertises/estate/', 'expertise-immo.html': '/expertises/estate/',
+  'expertise-pro.html': '/expertises/pro/', 'expertise-pim.html': '/expertises/pim/',
+  'expertise-insure.html': '/expertises/insure/',
+  'partenaires.html': '/#partenaires', 'politique-rgpd.html': '/politique-de-confidentialite/',
+  ...Object.fromEntries(articles.map((a) => [`article-${a.slug}.html`, `/actualites/${a.slug}/`])),
+};
+const redirects = Object.fromEntries([['/partenaires', '/#partenaires'], ['/en/partenaires', '/en/#partenaires']].concat(Object.entries(ANCIENNES).flatMap(([ancien, cible]) => [
+  [`/${ancien}`, cible], [`/en/${ancien}`, cible.startsWith('/#') ? `/en/${cible.slice(1)}` : `/en${cible}`],
+])));
+
+// Astro écrit chaque redirection dans <ancien>.html/index.html : on la ramène au fichier <ancien>.html,
+// que GitHub Pages sert directement (sans renvoi supplémentaire vers une barre oblique).
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const aplatirRedirections = {
+  name: 'aplatir-redirections-v1',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      for (const ancien of Object.keys(redirects).filter((a) => a.endsWith('.html'))) {
+        const dossier = fileURLToPath(new URL(`.${ancien}/`, dir));
+        const html = readFileSync(`${dossier}index.html`, 'utf8');
+        rmSync(dossier, { recursive: true });
+        writeFileSync(dossier.replace(/[\/]$/, ''), html);
+      }
+    },
+  },
+};
+
 const salesEnv = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), 'PUBLIC_');
 
 export default defineConfig({
   site: 'https://peakfunding.eu',
+  redirects,
   i18n: {
     locales: ['fr', 'en'],
     defaultLocale: 'fr',
@@ -20,6 +57,7 @@ export default defineConfig({
   },
   integrations: [
     react(),
+    aplatirRedirections,
     sitemap({
       // Pages privées ou techniques : jamais dans le plan du site (elles portent déjà noindex).
       filter: (page) => salesIndexable(new URL(page).pathname, salesEnv) && !/\/(avis|404|conditions-peak-exchange|conditions-ebook|conditions-peak-pitch)(\/|$)/.test(new URL(page).pathname),

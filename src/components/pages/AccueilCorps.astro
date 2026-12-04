@@ -1,7 +1,6 @@
 ---
 import { exchangeCredit, exchangeFirstConsultation } from '../../data/peak-exchange';
 import { services } from '../../data/services';
-import Pictogramme from '../Pictogramme.astro';
 import EbookTeaser from '../EbookTeaser.astro';
 import PeakPitchHero from '../PeakPitchHero.astro';
 import PeakPitchMotion from '../PeakPitchMotion.astro';
@@ -62,7 +61,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
       {c.reperes.map((repere) => (
         <li class="grid grid-rows-[1fr_auto_1fr] gap-3.5">
           <h2 class="text-[24px] leading-[1.25] font-light tracking-tight text-balance text-etoile lg:text-[26px]">{repere.titre}</h2>
-          <span aria-hidden="true" class="block h-px w-full bg-[linear-gradient(90deg,#b87b4f_60%,#2a2f3a_60%)]"></span>
+          <span aria-hidden="true" class="block h-px w-full bg-filet"></span>
           <p class="text-[14px] leading-relaxed text-argent">{repere.texte}</p>
         </li>
       ))}
@@ -103,7 +102,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
                 <img src={`/img/ambiance-${x.slug}.webp`} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
               </div>
               <div class="expertise-texte">
-                <div class="flex items-center justify-between gap-4"><p class="eyebrow">0{i + 1} / {x.nom}</p><Pictogramme nom={x.icone} class="trace h-9 w-9 text-cuivre-clair" /></div>
+                <p class="eyebrow">0{i + 1} / {x.nom}</p>
                 <h3 class="mt-4 text-[26px] leading-[1.15] font-light lg:text-[32px]">{x.accroche}</h3>
                 <p class="corps mt-3 text-[15px]">{x.texte}</p>
                 <span class="mt-6 flex items-center justify-between text-[14px] font-medium">{u.exp_decouvrir} {x.nom}<span class="expertise-fleche flex h-10 w-10 items-center justify-center rounded-full border border-filet" aria-hidden="true">↗</span></span>

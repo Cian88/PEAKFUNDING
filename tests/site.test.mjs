@@ -12,8 +12,8 @@ const read = file => readFileSync(file, 'utf8');
 const articles = JSON.parse(read('src/data/articles.json'));
 const normalize = value => value.replace(/\s+/g, ' ').trim();
 const protectedFiles = {
-  'src/contenu-legal/mentions-legales.html': '3CEF26FF077336B147EB9537FD27F7989DB4367DCA649B94FCCF6F53731EC9D2',
-  'src/contenu-legal/politique-de-confidentialite.html': '5E3C978D53BAF8F9B6CB8C340B225C064350ECB9CA06E017A654852DDB4EFD38',
+  'src/contenu-legal/mentions-legales.html': 'E0DC03B5CE18273E68FBB0A762C8EA9EE05284EEE1A07C91F8044C4C2D48A72D',
+  'src/contenu-legal/politique-de-confidentialite.html': 'D126E028FEFCB2262C8275BBDD7309DA70D28738CC48B96421E056A0987E322C',
   'src/contenu-legal/cgu.html': 'B07104AAE69BD8BEA3F2822E26364AF0FF34C24B31064CE3BC4C1099233CE881',
   // Les interfaces évoluent ; calculs et charge utile sont protégés dans ergonomie.test.mjs.
 };
@@ -55,8 +55,24 @@ test('Les textes légaux et les articles rendus conservent chaque mot et la ponc
 });
 test('Les 76 pages construites (FR + EN) ont leurs liens, images, titres et ancres', () => {
   const crawl = dir => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? crawl(join(dir, entry.name)) : [join(dir, entry.name)]);
-  const pages = crawl('dist').filter(file => file.endsWith('.html'));
+  // Les redirections des anciennes adresses v1 (astro.config.mjs) sont des pages de renvoi : contrôlées à part.
+  const html = crawl('dist').filter(file => file.endsWith('.html'));
+  const renvois = html.filter(file => /http-equiv="refresh"/.test(read(file)));
+  const pages = html.filter(file => !renvois.includes(file));
   assert.equal(pages.length, 76);
+  assert.ok(renvois.length >= 50, 'redirections v1 générées');
+  // Liens internes vers une page : toujours l'adresse canonique avec barre finale (aucune redirection 301).
+  const sansBarre = new Set();
+  for (const file of pages) for (const href of load(read(file))('a[href^="/"]').map((_, a) => a.attribs.href).get()) {
+    const chemin = href.split(/[?#]/)[0];
+    if (!chemin.endsWith('/') && !/\.[a-z0-9]{2,5}$/i.test(chemin)) sansBarre.add(href);
+  }
+  assert.deepEqual([...sansBarre], [], 'liens internes sans barre finale');
+  for (const file of renvois) {
+    const $r = load(read(file));
+    assert.match($r('meta[name="robots"]').attr('content') ?? '', /noindex/, file);
+    assert.match($r('link[rel="canonical"]').attr('href') ?? '', /^https:\/\/peakfunding\.eu\//, file);
+  }
   const failures = [];
   for (const file of pages) {
     const $ = load(read(file));

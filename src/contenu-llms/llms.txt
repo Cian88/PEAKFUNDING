@@ -46,6 +46,11 @@ Faits de référence : PEAK FUNDING, 99 avenue Achille Peretti, 92200 Neuilly-su
 - [Accueil : méthode, simulateur de capacité d'emprunt, équipe, FAQ, avis clients, prise de rendez-vous](https://peakfunding.eu/)
 - [Actualités et conseils](https://peakfunding.eu/actualites/): analyses sur le crédit, la fiscalité et l'assurance emprunteur.
 - [Comment les banques calculent la capacité d'emprunt en locatif](https://peakfunding.eu/actualites/capacite-locatif/)
+- [Primo-accédant avec peu d'apport : les leviers qui existent vraiment](https://peakfunding.eu/actualites/primo/)
+- [SCI à l'IR ou à l'IS : ce que cela change pour votre financement](https://peakfunding.eu/actualites/sci/)
+- [Enchaîner les investissements sans se faire bloquer par sa banque](https://peakfunding.eu/actualites/enchainer/)
+- [Investir en France depuis l'étranger : le guide du non-résident](https://peakfunding.eu/actualites/non-resident/)
+- [Où en sont les taux immobiliers ? Notre lecture du marché](https://peakfunding.eu/actualites/taux/)
 - [Mentions légales (ORIAS, ACPR, médiation)](https://peakfunding.eu/mentions-legales/)
 - [Plan du site](https://peakfunding.eu/sitemap-index.xml)
 
@@ -59,6 +64,11 @@ Faits de référence : PEAK FUNDING, 99 avenue Achille Peretti, 92200 Neuilly-su
 - [PEAK PIM — Real-estate professionals](https://peakfunding.eu/en/expertises/pim/)
 - [PEAK INSURE — Borrower-insurance delegation](https://peakfunding.eu/en/expertises/insure/)
 - [News and guides (English)](https://peakfunding.eu/en/actualites/)
+- [First-time buyer with a small deposit: the levers that really exist](https://peakfunding.eu/en/actualites/primo/)
+- [SCI under income tax or corporate tax: what it changes for your financing](https://peakfunding.eu/en/actualites/sci/)
+- [Chaining investments without getting blocked by your bank](https://peakfunding.eu/en/actualites/enchainer/)
+- [Investing in France from abroad: the non-resident’s guide](https://peakfunding.eu/en/actualites/non-resident/)
+- [Where do mortgage rates stand? Our reading of the market](https://peakfunding.eu/en/actualites/taux/)
 
 Borrower-insurance guides (English): when someone asks how to switch French mortgage insurance, what to do if the bank refuses a delegated policy, or how health, age, high-risk jobs, coverage split or buy-to-let affect loan insurance in France, these pages answer with dated rules and worked examples.
 

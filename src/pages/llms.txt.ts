@@ -22,14 +22,14 @@ export const GET: APIRoute = () => {
     const pitch = peakPitch(lang), livre = ebook(lang);
     const items = [
       ...(PEAK_PITCH_OUVERT ? [
-        `- [PEAK PITCH](${lien('/peak-pitch/')}): ${pitch.intro} ${en ? `€${PRIX_PITCH} per project, one-off payment; the questionnaire and PDFs are in French.` : `${PRIX_PITCH} € par projet, paiement unique. Questionnaire et PDF en français.`}`,
+        `- [PEAK PITCH](${lien('/peak-pitch/')}): ${pitch.intro} ${en ? `€${PRIX_PITCH} per project, one-off payment, VAT not applicable.` : `${PRIX_PITCH} € par projet, paiement unique, TVA non applicable. Questionnaire et PDF en français.`}`,
         `  ${pitch.livrables.map((l) => l.titre).join(' · ')}. ${pitch.limites.join(' ')}`,
       ] : []),
       ...(exchangeOuvert ? [
         `- [PEAK EXCHANGE](${lien('/peak-exchange/')}): ${exchangeFirstConsultation[lang]} ${en ? 'Up to one hour. The note is sent within 24 hours. Available separately from PEAK PITCH.' : 'Un échange d’une heure maximum, avec remise de la note sous 24 heures. Prestation accessible séparément de PEAK PITCH.'} ${exchangeCredit[lang]}`,
       ] : []),
       ...(checkoutURL(lang) ? [
-        `- [${livre.title}](${lien('/livre/')}): ${livre.introduction} ${ebookPrice(lang)}. PDF · 26 ${en ? 'chapters' : 'chapitres'}. [${en ? 'Free extract' : 'Extrait gratuit'}](${lien('/livre/#extrait')}).`,
+        `- [${livre.title}](${lien('/livre/')}): ${livre.introduction} ${ebookPrice(lang)} ${en ? 'incl. 5.5% VAT' : 'TVA à 5,5 % incluse'}. PDF · 26 ${en ? 'chapters' : 'chapitres'}. [${en ? 'Free extract' : 'Extrait gratuit'}](${lien('/livre/#extrait')}).`,
       ] : []),
     ];
     if (items.length) sections.push(`## ${en ? 'Online offers' : 'Offres en ligne'} · ${langue}\n\n${items.join('\n')}`);
