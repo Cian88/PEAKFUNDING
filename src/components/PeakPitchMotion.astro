@@ -28,7 +28,7 @@ const t = fr ? {
   controles: ['285 000 + 20 000 + 24 000 = 329 000 €', '329 000 − 45 000 = 284 000 €', '284 000 € · 25 ans · 3,5 % → 1 422 € / mois'],
   pdf: '3 PDF prêts à présenter',
   tampon: ['PEAK PITCH · DOSSIER PRÊT À PRÉSENTER · ', 'PRÊT'],
-  fin: { kicker: 'VOTRE DOSSIER EST PRÊT', avant: 'PEAK PITCH, c’est mettre', accent: 'toutes les chances', apres: 'de votre côté.',
+  fin: { kicker: 'VOTRE DOSSIER EST PRÊT', avant: 'Trois documents,', accent: 'prêts à présenter', apres: 'à votre banque.',
     sous: 'Votre dossier, structuré et présenté comme la banque l’attend. Sans mandat, vous gardez la main.', bouton: 'Préparer mon dossier', prix: '99 € · TVA non applicable' },
   chiffres: [['Budget total', '329 000 €', 'CALCULÉ'], ['Apport', '45 000 €', 'DÉCLARÉ'], ['Prêt demandé', '284 000 €', 'CALCULÉ'], ['Mensualité · 25 ans', '1 422 €', 'CALCULÉ'], ['Capacité estimée', '350 000 €', 'SIMULATEUR']],
   dossier: 'Dossier PP-2611', page: 'p. 1 / 6', date: '20 novembre 2026',
@@ -89,7 +89,7 @@ const t = fr ? {
   controles: ['285,000 + 20,000 + 24,000 = €329,000', '329,000 − 45,000 = €284,000', '€284,000 · 25 yrs · 3.5% → €1,422 / month'],
   pdf: '3 PDFs ready to present',
   tampon: ['PEAK PITCH · FILE READY TO PRESENT · ', 'READY'],
-  fin: { kicker: 'YOUR APPLICATION IS READY', avant: 'PEAK PITCH means putting', accent: 'every chance', apres: 'on your side.',
+  fin: { kicker: 'YOUR APPLICATION IS READY', avant: 'Three documents,', accent: 'ready to present', apres: 'to your bank.',
     sous: 'Your application, structured and presented the way the bank expects it. No mandate: you stay in control.', bouton: 'Prepare my application', prix: '€99 · VAT not applicable' },
   chiffres: [['Total budget', '€329,000', 'CALCULATED'], ['Contribution', '€45,000', 'DECLARED'], ['Loan requested', '€284,000', 'CALCULATED'], ['Monthly payment · 25 yrs', '€1,422', 'CALCULATED'], ['Estimated capacity', '€350,000', 'SIMULATOR']],
   dossier: 'File PP-2611', page: 'p. 1 / 6', date: '20 November 2026',
@@ -162,7 +162,6 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
       <div class="pp-scene" data-pp-scene>
         <p class="sr-only">{t.sr}</p>
         <div class="pp-plateau" aria-hidden="true">
-          <div class="pp-reperes"><i></i><i></i><i></i><i></i><span>LYON 8E · 45,73 N · 4,87 E</span></div>
           <div class="pp-entete"><span>{t.scene}</span><span>{t.exemple}</span></div>
           <ol class="pp-phases">{t.phases.map((ph, i) => <li style={`--t:${[0, 6.3, 11.4, 25.8].map(v => +(v * 1.35).toFixed(2))[i]}s`}><span>{`0${i + 1}`}</span>{ph}</li>)}</ol>
           <i class="pp-phases-ligne"><b></b></i>
@@ -433,7 +432,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
 
   /* ── Scène : toutes les mesures en cqw pour garder la composition à toutes les tailles ── */
   .pp-scene{position:relative;container-type:inline-size;border:1px solid #2a2f3a;border-radius:16px;background:#14171e;overflow:hidden}
-  .pp-plateau{position:relative;isolation:isolate;pointer-events:none;aspect-ratio:1/1.06;font-size:1.9cqw;background-image:radial-gradient(ellipse 70% 55% at 55% 60%,#1e222b 0%,transparent 70%),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:auto,6cqw 6cqw,6cqw 6cqw}
+  .pp-plateau{position:relative;isolation:isolate;pointer-events:none;aspect-ratio:1/1.06;font-size:1.9cqw;background-image:radial-gradient(ellipse 70% 55% at 55% 60%,#1e222b 0%,transparent 70%)}
   .pp-entete{position:absolute;inset:3.4cqw 4cqw auto;display:flex;justify-content:space-between;font:1.5cqw var(--font-mono);letter-spacing:.08em;color:#a6a9b3}
   .pp-entete span:first-child{color:#d9a47c}
   .pp-rail{position:absolute;left:4cqw;right:4cqw;top:7.6cqw;display:flex;align-items:center;gap:.8cqw}
@@ -525,8 +524,8 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   .pp-pause:focus-visible{outline:2px solid #edeae4;outline-offset:3px}
 
   .pp-offre{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px}.pp-offre > div{grid-column:1/-1}
-  .pp-kicker{display:inline;margin:0;font:10px var(--font-mono);letter-spacing:.08em;color:#d9a47c}
-  .pp-promesse{display:inline;margin:0 0 0 12px;font-size:clamp(17px,1.3vw,22px);font-weight:300;letter-spacing:-.03em}
+  .pp-kicker{display:block;margin:0;font:10px var(--font-mono);letter-spacing:.08em;color:#d9a47c}
+  .pp-promesse{display:block;margin:6px 0 0;font-size:clamp(17px,1.3vw,22px);font-weight:300;letter-spacing:-.03em}
   .pp-prix{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1;margin:0;font-size:30px;font-weight:300;letter-spacing:-.04em;color:#d9a47c}
   .pp-prix small{white-space:nowrap;font-size:11px;line-height:1.5;letter-spacing:0;color:#a6a9b3}
   .pp-offre .btn-cuivre{white-space:nowrap}
@@ -651,15 +650,9 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   .pp-jauge small{margin-top:1.2cqw;font:.8cqw var(--font-mono);letter-spacing:.08em;color:#825333}
 
   /* Repères de cadrage techniques */
-  .pp-reperes i{position:absolute;width:1.8cqw;height:1.8cqw;border:0 solid #d9a47c66}
-  .pp-reperes i:nth-child(1){left:1.4cqw;top:1.4cqw;border-left-width:1px;border-top-width:1px}
-  .pp-reperes i:nth-child(2){right:1.4cqw;top:1.4cqw;border-right-width:1px;border-top-width:1px}
-  .pp-reperes i:nth-child(3){left:1.4cqw;bottom:1.4cqw;border-left-width:1px;border-bottom-width:1px}
-  .pp-reperes i:nth-child(4){right:1.4cqw;bottom:1.4cqw;border-right-width:1px;border-bottom-width:1px}
-  .pp-reperes span{position:absolute;left:1.2cqw;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font:.9cqw var(--font-mono);letter-spacing:.25em;color:#7c808a}
 
   /* ── Clôture : tampon d'encre cuivre et appel vers l'offre ── */
-  .pp-tampon{position:absolute;left:37cqw;top:54cqw;z-index:6;width:23cqw;height:23cqw;color:#9c5f36;opacity:.9;mix-blend-mode:multiply;transform:rotate(-14deg);pointer-events:none}
+  .pp-tampon{position:absolute;left:64cqw;top:30cqw;z-index:6;width:17cqw;height:17cqw;color:#9c5f36;opacity:.9;mix-blend-mode:multiply;transform:rotate(-14deg);pointer-events:none}
   .pp-tampon svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2}
   .pp-tampon .fin{stroke-width:.8}
   .pp-tampon text{fill:currentColor;stroke:none;font:600 6.2px var(--font-mono)}
@@ -668,11 +661,11 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   .pp-tampon::after{content:'';position:absolute;inset:-6%;border:1px solid #d9a47c;border-radius:50%;opacity:0}
 
   /* ── Carte de conclusion ── */
-  .pp-fin{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6cqw 8cqw;background:linear-gradient(180deg,#0b0d1200 26%,#0b0d12cc 50%,#0b0d12f2 66%,#0b0d12 80%);pointer-events:none}
+  .pp-fin{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6cqw 8cqw;background:linear-gradient(180deg,#0b0d1200 46%,#0b0d12d9 62%,#0b0d12 74%);pointer-events:none}
   .pp-fin > *{pointer-events:auto}
   .pp-fin-kicker{margin:0;font:max(10px,1.35cqw) var(--font-mono);letter-spacing:.14em;color:#d9a47c}
   .pp-fin-titre{max-width:84cqw;margin:1.6cqw 0 0;font-size:max(22px,5.6cqw);line-height:1.04;font-weight:300;letter-spacing:-.045em;color:#edeae4;text-wrap:balance}
-  .pp-fin-titre em{font-style:normal;color:#d9a47c}
+  .pp-fin-titre em{font-style:normal;color:#d9a47c;white-space:nowrap}
   .pp-fin-sous{max-width:70cqw;margin:2.2cqw 0 0;font-size:max(13px,1.75cqw);line-height:1.55;font-weight:300;color:#a6a9b3}
   @media (max-width:640px){.pp-fin{padding:0 5cqw 5cqw}.pp-fin-titre{font-size:max(19px,5.6cqw)}.pp-fin-sous{display:none}}
 
@@ -684,7 +677,6 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
     .pp-anime .pp-entete{animation:pp-fondu .8s ease both}
     .pp-anime .pp-phases li{animation:pp-allume .6s ease both;animation-delay:var(--t)}
     .pp-anime .pp-phases-ligne b{animation:pp-progression 35.78s linear both}
-    .pp-anime .pp-reperes{animation:pp-fondu 1.62s ease .4s both}
 
     .pp-anime .pp-q{animation:pp-passage 7.7s cubic-bezier(.2,.7,.2,1) .6s both}
     .pp-anime .pp-q .pp-rail i{animation:pp-remplir .4s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(1.62s + var(--i) * .45s)}
@@ -697,7 +689,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
 
     .pp-anime .pp-c{animation:pp-passage-c 6.75s cubic-bezier(.2,.7,.2,1) 8.64s both}
     .pp-anime .pp-c .pp-ligne{animation:pp-monte .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(9.32s + var(--i) * .4s)}
-    .pp-anime .pp-c .pp-ligne em{animation:pp-tampon .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(9.65s + var(--i) * .4s)}
+    .pp-anime .pp-c .pp-ligne em{animation:pp-tampon .4s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(9.65s + var(--i) * .4s)}
     .pp-anime .pp-coherence{animation:pp-fondu .5s ease 11.61s both}
     .pp-anime .pp-coherence span{animation:pp-monte .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(12.02s + var(--i) * .45s)}
     .pp-anime .pp-coherence svg{animation:pp-coche .4s ease both;animation-delay:calc(12.29s + var(--i) * .45s)}
@@ -722,7 +714,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
     .pp-anime .pp-controle{animation:pp-monte .6s cubic-bezier(.2,.7,.2,1) 35.1s both}
     .pp-anime .pp-controle svg{animation:pp-coche .5s ease 35.64s both}
     .pp-anime .pp-pdf{animation:pp-monte .6s cubic-bezier(.2,.7,.2,1) 35.91s both}
-    .pp-anime .pp-tampon{animation:pp-tampon-pose .75s cubic-bezier(.3,1.4,.5,1) 36.9s both}
+    .pp-anime .pp-tampon{animation:pp-tampon-pose .75s cubic-bezier(.16,1,.3,1) 36.9s both}
     .pp-anime .pp-tampon::after{animation:pp-onde 1s cubic-bezier(.2,.7,.2,1) 37.35s both}
     .pp-anime .pp-fin{animation:pp-fondu 1.4s ease 39.4s both}
     .pp-anime .pp-fin-kicker{animation:pp-monte .7s cubic-bezier(.2,.7,.2,1) 40s both}
