@@ -1,0 +1,16 @@
+---
+// FAQ visible d'une offre (le même contenu alimente le FAQPage de la page).
+import type { QR } from '../data/textes';
+interface Props { questions: QR[]; lang: 'fr' | 'en'; id: string }
+const { questions, lang, id } = Astro.props;
+---
+<section class="contenu section faq-offre" aria-labelledby={id}>
+  <p class="eyebrow">{lang === 'en' ? 'Frequently asked questions' : 'Questions fréquentes'}</p>
+  <h2 id={id}>{lang === 'en' ? 'In short.' : 'En bref.'}</h2>
+  <div class="faq">{questions.map((q) => <details><summary>{q.q}<span aria-hidden="true">+</span></summary><p>{q.r}</p></details>)}</div>
+</section>
+<style>
+  .faq-offre h2{font-size:clamp(30px,3.4vw,46px);font-weight:400;letter-spacing:-.03em;margin-top:12px}
+  .faq{margin-top:22px;border-top:1px solid #e2ded7}.faq details{border-bottom:1px solid #e2ded7;padding:18px 0}.faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;cursor:pointer;list-style:none;font-size:17px;font-weight:500}.faq summary::-webkit-details-marker{display:none}.faq summary span{font-family:var(--font-mono);color:#62656d;transition:transform .2s}.faq details[open] summary span{transform:rotate(45deg)}.faq p{font-size:15px;line-height:1.7;color:#62656d;margin-top:10px;max-width:860px}
+  @media(prefers-reduced-motion:reduce){.faq summary span{transition:none}}
+</style>

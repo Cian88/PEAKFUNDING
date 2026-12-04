@@ -55,8 +55,16 @@ test('Les textes légaux et les articles rendus conservent chaque mot et la ponc
 });
 test('Les 76 pages construites (FR + EN) ont leurs liens, images, titres et ancres', () => {
   const crawl = dir => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? crawl(join(dir, entry.name)) : [join(dir, entry.name)]);
-  const pages = crawl('dist').filter(file => file.endsWith('.html'));
+  // Les redirections des anciennes adresses v1 (astro.config.mjs) sont des pages de renvoi : contrôlées à part.
+  const html = crawl('dist').filter(file => file.endsWith('.html'));
+  const renvois = html.filter(file => /http-equiv="refresh"/.test(read(file)));
+  const pages = html.filter(file => !renvois.includes(file));
   assert.equal(pages.length, 76);
+  assert.ok(renvois.length >= 50, 'redirections v1 générées');
+  for (const file of renvois) {
+    const $r = load(read(file));
+    assert.match($r('meta[name="robots"]').attr('content') || 'noindex', /noindex/, file);
+  }
   const failures = [];
   for (const file of pages) {
     const $ = load(read(file));

@@ -8,6 +8,7 @@ const pages = (d) => readdirSync(d, { withFileTypes: true }).flatMap((f) => f.is
 test('Sécurité : chaque page porte une CSP stricte pour les scripts', () => {
   for (const file of pages('dist')) {
     const html = read(file);
+    if (/http-equiv="refresh"/.test(html) && !/<script/i.test(html)) continue; // renvoi v1 sans script
     const csp = html.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/i)?.[1];
     assert.ok(csp, `CSP absente : ${file}`);
     const scripts = csp.match(/script-src ([^;]+)/)?.[1] ?? '';
