@@ -11,14 +11,24 @@ export function langCourante(courant: string | undefined): Lang {
   return courant === 'en' ? 'en' : 'fr';
 }
 
+/** Ajoute la barre oblique finale d'un chemin de page (adresse canonique, sans redirection 301).
+    Laisse intacts les fichiers (extension), les ancres et les paramètres. */
+export function avecBarre(chemin: string): string {
+  const m = chemin.match(/^(\/[^?#]*)([?#].*)?$/);
+  if (!m) return chemin;
+  const [, base, reste = ''] = m;
+  if (base.endsWith('/') || /\.[a-z0-9]{2,5}$/i.test(base)) return chemin;
+  return `${base}/${reste}`;
+}
+
 /** Localise un lien interne : en anglais, préfixe /en (les ancres, liens
-    externes, mailto et tel restent inchangés). */
+    externes, mailto et tel restent inchangés). Ajoute la barre finale. */
 export function localiser(chemin: string, lang: Lang): string {
-  if (lang === 'fr') return chemin;
   if (/^(https?:|mailto:|tel:|#)/.test(chemin)) return chemin;
+  if (lang === 'fr') return avecBarre(chemin);
   if (chemin === '/') return '/en/';
   if (chemin.startsWith('/#')) return '/en/' + chemin.slice(1);
-  return '/en' + chemin;
+  return avecBarre('/en' + chemin);
 }
 
 /** URL équivalente dans l'autre langue, à partir du chemin courant. */

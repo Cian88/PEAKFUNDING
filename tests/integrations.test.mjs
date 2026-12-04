@@ -78,9 +78,9 @@ test('Espaces : widget client et portail mandataire conformes à la V1', () => {
   if (existsSync(archiveMandataire)) assert.equal(load(read(archiveMandataire))('a[href*="actelo.fr"]').attr('href'), portal);
   assert.equal(built('espace-mandataire')('a[href*="actelo.fr"]').attr('href'), portal);
   const home = built('');
-  assert.equal(home('[data-espaces] a[href="/espace-mandataire"]').length, 1);
-  assert.equal(home('[data-menu] a[href="/espace-mandataire"]').length, 1);
-  home('a[href="/espace-client"]').each((_, node) => assert.notEqual(home(node).attr('data-astro-reload'), undefined));
+  assert.equal(home('[data-espaces] a[href="/espace-mandataire/"]').length, 1);
+  assert.equal(home('[data-menu] a[href="/espace-mandataire/"]').length, 1);
+  home('a[href="/espace-client/"]').each((_, node) => assert.notEqual(home(node).attr('data-astro-reload'), undefined));
 });
 
 test('RDV : formulaire et agendas directs retirés du bundle livré, redirection de compatibilité présente', () => {

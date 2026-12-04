@@ -12,6 +12,6 @@ export const exchangeFreedom: Record<Lang, string> = {
 };
 
 export const exchangeFirstConsultation: Record<Lang, string> = {
-  fr: 'Le premier échange sur votre financement se fait dans le cadre de PEAK EXCHANGE, à 299 € TTC. Il comprend une analyse de votre dossier et la remise d’une note de conseil exhaustive et personnalisée.',
-  en: 'Your first financing consultation is through PEAK EXCHANGE for €299 including VAT. It includes a review of your application and a comprehensive, personalised advice note.',
+  fr: 'Le premier échange sur votre financement se fait dans le cadre de PEAK EXCHANGE, à 299 € TTC. Il comprend une analyse de votre dossier et la remise d’une note de conseil personnalisée.',
+  en: 'Your first financing consultation is through PEAK EXCHANGE for €299 including VAT. It includes a review of your application and a personalised advice note.',
 };

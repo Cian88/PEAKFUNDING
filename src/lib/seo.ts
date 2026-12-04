@@ -10,11 +10,15 @@ import { equipe } from '../data/site';
 import { peakPitch, PEAK_PITCH_OUVERT, PRIX_PITCH } from '../data/peak-pitch';
 import { exchangeFirstConsultation, PRIX_EXCHANGE } from '../data/peak-exchange';
 import { checkoutURL, ebook, EBOOK_AUTHOR, EBOOK_PRICE } from '../data/ebook';
+/** EBOOK_PUBLICATION = « Novembre 2026 » (src/data/ebook.ts). */
+const EBOOK_DATE_ISO = '2026-11';
 import { stancerServiceURL } from './services-checkout.mjs';
 
 export const SITE = 'https://peakfunding.eu';
 const ID_ORGANISATION = `${SITE}/#organisation`;
 const ID_SITE = `${SITE}/#site`;
+/** Entité unique du dirigeant : fondateur, auteur du livre, intervenant PEAK EXCHANGE. */
+const ID_DIRIGEANT = `${SITE}/#valentin-boura-defranoux`;
 
 export const cabinet = {
   nom: 'PEAK FUNDING',
@@ -24,15 +28,19 @@ export const cabinet = {
   adresse: { rue: '99 avenue Achille Peretti', codePostal: '92200', ville: 'Neuilly-sur-Seine', pays: 'FR' },
   fondateur: 'Valentin Boura--Defranoux',
   /** Profils officiels (sameAs) : permettent aux moteurs et assistants de recouper l'identité. */
-  profils: ['https://www.linkedin.com/company/peak-funding/'],
+  profils: [
+    'https://www.linkedin.com/company/peak-funding/',
+    'https://annuaire-entreprises.data.gouv.fr/entreprise/987461787',
+    'https://www.societe.com/societe/peak-funding-987461787.html',
+  ],
   profilsPersonnes: { 'Valentin Boura--Defranoux': ['https://www.linkedin.com/in/valentinbd/'] } as Record<string, string[]>,
   logo: `${SITE}/img/logo-peak-funding.png`,
   image: `${SITE}/img/hero-1600.webp`,
 };
 
 const descriptions: Record<Lang, string> = {
-  fr: 'Cabinet de courtage indépendant en financement (IOBSP) et en assurance emprunteur, immatriculé à l’ORIAS sous le n° 24002546 et supervisé par l’ACPR. Crédit immobilier (résidence principale, investissement locatif, SCI, non-résidents), financement professionnel (reprise d’entreprise, LBO, trésorerie, crédit-bail), lignes pour marchands de biens et promoteurs, délégation d’assurance emprunteur (loi Lemoine). Plus de trente banques partenaires, intervention dans toute la France. Le premier échange sur le financement se fait avec PEAK EXCHANGE à 299 € TTC et comprend une note de conseil exhaustive.',
-  en: 'Independent financing broker (IOBSP) and borrower-insurance intermediary registered with ORIAS under no. 24002546 and supervised by the ACPR. Mortgages (primary residence, buy-to-let, SCI, non-residents), business financing (buyouts, LBO, working capital, leasing), credit lines for property traders and developers, borrower-insurance delegation (Lemoine law). More than thirty partner banks, coverage across France. The first financing consultation is through PEAK EXCHANGE for €299 including VAT, with a comprehensive advice note.',
+  fr: 'Cabinet de courtage indépendant en financement (IOBSP) et en assurance emprunteur, immatriculé à l’ORIAS sous le n° 24002546 et supervisé par l’ACPR. Crédit immobilier (résidence principale, investissement locatif, SCI, non-résidents), financement professionnel (reprise d’entreprise, LBO, trésorerie, crédit-bail), lignes pour marchands de biens et promoteurs, délégation d’assurance emprunteur (loi Lemoine). Plus de trente banques partenaires, intervention dans toute la France. Le premier échange sur le financement se fait avec PEAK EXCHANGE à 299 € TTC et comprend une note de conseil personnalisée.',
+  en: 'Independent financing broker (IOBSP) and borrower-insurance intermediary registered with ORIAS under no. 24002546 and supervised by the ACPR. Mortgages (primary residence, buy-to-let, SCI, non-residents), business financing (buyouts, LBO, working capital, leasing), credit lines for property traders and developers, borrower-insurance delegation (Lemoine law). More than thirty partner banks, coverage across France. The first financing consultation is through PEAK EXCHANGE for €299 including VAT, with a personalised advice note.',
 };
 
 const domaines: Record<Lang, string[]> = {
@@ -88,9 +96,10 @@ export function organisation(lang: Lang) {
       { '@type': 'PropertyValue', propertyID: 'SIREN', value: cabinet.siren.replace(/\s/g, '') },
       { '@type': 'PropertyValue', propertyID: 'APE', value: cabinet.ape },
     ],
-    founder: { '@type': 'Person', name: cabinet.fondateur, jobTitle: lang === 'fr' ? 'Dirigeant' : 'Managing Partner', sameAs: cabinet.profilsPersonnes[cabinet.fondateur] },
+    founder: dirigeant(lang),
     employee: equipe.membres.map((m) => {
       const nom = m.nom.replace('–', '-');
+      if (nom === cabinet.fondateur) return { '@id': ID_DIRIGEANT };
       return { '@type': 'Person', name: nom, jobTitle: m.role === 'Dirigeant' ? (lang === 'fr' ? 'Dirigeant' : 'Managing Partner') : (lang === 'fr' ? 'Courtier mandataire' : 'Associate broker'), ...(cabinet.profilsPersonnes[nom] ? { sameAs: cabinet.profilsPersonnes[nom] } : {}) };
     }),
     knowsAbout: domaines[lang],
@@ -99,9 +108,9 @@ export function organisation(lang: Lang) {
       name: lang === 'fr' ? 'Expertises PEAK FUNDING' : 'PEAK FUNDING services',
       itemListElement: [
         ...catalogue[lang].map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${url(`/expertises/${s.slug}`, lang)}#service`, name: s.nom, description: s.description, url: url(`/expertises/${s.slug}`, lang) } })),
-        ...(PEAK_PITCH_OUVERT ? [{ '@id': `${url('/peak-pitch', lang)}#offre` }] : []),
-        ...(stancerServiceURL(import.meta.env, 'exchange') ? [{ '@id': `${url('/peak-exchange', lang)}#offre` }] : []),
-        ...(checkoutURL(lang) ? [{ '@id': `${url('/livre', lang)}#offre` }] : []),
+        ...(PEAK_PITCH_OUVERT ? [offreCatalogue('/peak-pitch', lang, PRIX_PITCH, '#service', 'Service', 'PEAK PITCH')] : []),
+        ...(stancerServiceURL(import.meta.env, 'exchange') ? [offreCatalogue('/peak-exchange', lang, PRIX_EXCHANGE, '#service', 'Service', 'PEAK EXCHANGE')] : []),
+        ...(checkoutURL(lang) ? [offreCatalogue('/livre', lang, EBOOK_PRICE, '#livre', 'Book', ebook(lang).title)] : []),
       ],
     },
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: `${SITE}${localiser('/contact/', lang)}`, availableLanguage: ['fr', 'en'], areaServed: 'FR' },
@@ -156,12 +165,30 @@ export function service(e: Expertise, lang: Lang) {
   };
 }
 
-function offreEnLigne(page: string, prix: number, item: string) {
+/** TVA telle qu'affichée sur chaque page : PEAK PITCH « TVA non applicable » (aucune mention),
+    PEAK EXCHANGE TTC (20 %), livre TTC (5,5 %). */
+const TVA_INCLUSE: Record<string, boolean | undefined> = { '/peak-exchange': true, '/livre': true };
+
+function offreEnLigne(page: string, prix: number, item: string, chemin?: string) {
+  const tva = chemin ? TVA_INCLUSE[chemin] : undefined;
   return {
     '@type': 'Offer', '@id': `${page}#offre`, url: page,
     price: prix.toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock',
+    ...(tva !== undefined ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: prix.toFixed(2), priceCurrency: 'EUR', valueAddedTaxIncluded: tva } } : {}),
     seller: { '@id': ID_ORGANISATION }, itemOffered: { '@id': item },
   };
+}
+
+/** Offre complète dans le catalogue du cabinet : nom, adresse et prix lisibles depuis n'importe quelle page. */
+function offreCatalogue(chemin: string, lang: Lang, prix: number, suffixe: string, type: string, nom: string) {
+  const page = url(chemin, lang);
+  const offre = offreEnLigne(page, prix, `${page}${suffixe}`, chemin);
+  return { ...offre, name: nom, itemOffered: { '@type': type, '@id': `${page}${suffixe}`, name: nom, url: page } };
+}
+
+/** Le dirigeant, une seule entité référencée partout. */
+function dirigeant(lang: Lang) {
+  return { '@type': 'Person', '@id': ID_DIRIGEANT, name: cabinet.fondateur, jobTitle: lang === 'fr' ? 'Président' : 'President', worksFor: { '@id': ID_ORGANISATION }, sameAs: cabinet.profilsPersonnes[cabinet.fondateur] };
 }
 
 export function offrePeakPitch(lang: Lang) {
@@ -183,7 +210,7 @@ export function offrePeakExchange(lang: Lang) {
     '@type': 'Service', '@id': id, url: page, mainEntityOfPage: { '@id': page },
     name: 'PEAK EXCHANGE', serviceType: lang === 'fr' ? 'Analyse personnalisée d’un dossier de financement' : 'Personalised financing consultation',
     description: exchangeFirstConsultation[lang], provider: { '@id': ID_ORGANISATION },
-    areaServed: { '@type': 'Country', name: 'France' }, offers: offreEnLigne(page, PRIX_EXCHANGE, id),
+    areaServed: { '@type': 'Country', name: 'France' }, offers: offreEnLigne(page, PRIX_EXCHANGE, id, '/peak-exchange'),
   };
 }
 
@@ -193,9 +220,10 @@ export function offreLivre(lang: Lang) {
     '@type': 'Book', '@id': id, url: page, mainEntityOfPage: { '@id': page },
     name: livre.title, alternativeHeadline: livre.subtitle, description: livre.introduction,
     inLanguage: lang, bookFormat: 'https://schema.org/EBook', encodingFormat: 'application/pdf',
-    numberOfPages: livre.pages, author: { '@type': 'Person', name: EBOOK_AUTHOR, sameAs: cabinet.profilsPersonnes[EBOOK_AUTHOR] },
+    numberOfPages: livre.pages, author: EBOOK_AUTHOR === cabinet.fondateur ? dirigeant(lang) : { '@type': 'Person', name: EBOOK_AUTHOR },
+    datePublished: EBOOK_DATE_ISO,
     publisher: { '@id': ID_ORGANISATION }, image: `${SITE}/img/ebook/couverture-${lang}.webp`,
-    ...(checkoutURL(lang) ? { offers: offreEnLigne(page, EBOOK_PRICE, id) } : {}),
+    ...(checkoutURL(lang) ? { offers: offreEnLigne(page, EBOOK_PRICE, id, '/livre') } : {}),
   };
 }
 
@@ -212,7 +240,7 @@ export function article(opts: { url: string; titre: string; description: string;
     dateModified: opts.publie,
     inLanguage: langue(opts.lang),
     articleSection: opts.categorie,
-    author: { '@type': 'Person', name: opts.auteur, ...(auteur ? { jobTitle: auteur.role === 'Dirigeant' ? (opts.lang === 'fr' ? 'Dirigeant' : 'Managing Partner') : (opts.lang === 'fr' ? 'Courtier mandataire' : 'Associate broker'), worksFor: { '@id': ID_ORGANISATION } } : {}), ...(cabinet.profilsPersonnes[opts.auteur.replace('–', '-')] ? { sameAs: cabinet.profilsPersonnes[opts.auteur.replace('–', '-')] } : {}) },
+    author: opts.auteur.replace('–', '-') === cabinet.fondateur ? dirigeant(opts.lang) : { '@type': 'Person', name: opts.auteur, ...(auteur ? { jobTitle: auteur.role === 'Dirigeant' ? (opts.lang === 'fr' ? 'Dirigeant' : 'Managing Partner') : (opts.lang === 'fr' ? 'Courtier mandataire' : 'Associate broker'), worksFor: { '@id': ID_ORGANISATION } } : {}), ...(cabinet.profilsPersonnes[opts.auteur.replace('–', '-')] ? { sameAs: cabinet.profilsPersonnes[opts.auteur.replace('–', '-')] } : {}) },
     publisher: { '@id': ID_ORGANISATION },
   };
 }

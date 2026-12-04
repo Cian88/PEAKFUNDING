@@ -37,7 +37,7 @@ export const methode = [
 ];
 
 export const equipe = {
-  intro: 'Vous parlez à la personne qui monte réellement votre dossier, du premier appel au déblocage des fonds. Pas de call center, pas de dossier qui change de main.',
+  intro: 'Vous parlez à la personne qui monte réellement votre dossier, du premier appel au déblocage des fonds.',
   membres: [
     { nom: 'Valentin Boura--Defranoux', role: 'Dirigeant', domaine: 'Financement professionnel & PIM', photo: '/img/valentin-nb.jpg', agenda: agendas.valentin },
     { nom: 'Yves Monnier', role: 'Mandataire', domaine: 'Financement immobilier locatif', photo: '/img/yves-nb.jpg' },

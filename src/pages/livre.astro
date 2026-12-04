@@ -7,4 +7,4 @@ import { faqLivre } from '../data/faq-offres';
 const faq = faqLivre('fr');
 const accueil = `${SITE}/`;
 ---
-<Base title="Financer son projet en France — Ebook | PEAK FUNDING" description="Le guide de Valentin Boura--Defranoux : crédit immobilier, locatif, SCI, holding et financements spécialisés. 26 chapitres, 80 pages. PDF à 24,90 €." image="/img/ebook/couverture-fr.webp" schema={[offreLivre('fr'), faqPage(faq), filAriane([{ nom: 'Accueil', url: accueil }, { nom: 'Le livre', url: `${SITE}/livre/` }])]}><Corps /><FaqOffre questions={faq} lang="fr" id="faq-livre" /></Base>
+<Base title="Financer son projet en France — Ebook | PEAK FUNDING" description="Le guide de Valentin Boura--Defranoux : crédit immobilier, locatif, SCI, holding et financements spécialisés. 26 chapitres, 80 pages. PDF à 24,90 €." image="/img/ebook/couverture-fr.webp" schema={[offreLivre('fr'), faqPage(faq), filAriane([{ nom: 'Accueil', url: accueil }, { nom: 'Le livre', url: `${SITE}/livre/` }])]}><Corps><FaqOffre slot="faq" questions={faq} lang="fr" id="faq-livre" /></Corps></Base>

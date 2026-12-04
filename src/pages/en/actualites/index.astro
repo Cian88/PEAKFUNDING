@@ -30,7 +30,7 @@ const libelle = (c: string) => c.charAt(0) + c.slice(1).toLowerCase();
     </fieldset>
     <ul class="articles-grille mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {liste.map((a, index) => <li class="article-carte min-w-0 overflow-hidden rounded-carte border border-trait bg-white" data-theme={cleTheme(a.categorie)}>
-        <a href={`/en/actualites/${a.slug}`} class="group flex h-full flex-col">
+        <a href={`/en/actualites/${a.slug}/`} class="group flex h-full flex-col">
           <div class="article-image relative h-[180px] shrink-0 overflow-hidden border-b border-trait">
             <VisuelArticle slug={a.slug} prioritaire={index < 3} carte />
           </div>

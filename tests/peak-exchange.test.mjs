@@ -36,7 +36,7 @@ test('EXCHANGE : déduction conditionnelle expliquée sur l’offre, l’accueil
   const home = load(read(`dist/${prefix}index.html`));
   const faq = home('main details').filter((_, item) => /Combien coûte votre intervention|How much does your service cost/.test(home(item).find('summary').text()));
   assert.match(faq.text(), /PEAK EXCHANGE.*299/);
-  assert.match(faq.text(), prefix ? /comprehensive.*on your own.*another brokerage firm.*deducted.*funds are released/ : /note de conseil exhaustive.*poursuivre votre projet seul.*autre cabinet de courtage.*déduits.*déblocage des fonds/);
+  assert.match(faq.text(), prefix ? /personalised.*on your own.*another brokerage firm.*deducted.*funds are released/ : /note de conseil personnalisée.*poursuivre votre projet seul.*autre cabinet de courtage.*déduits.*déblocage des fonds/);
   assert.match(offer('.exchange-note').text(), prefix ? /another brokerage firm/ : /autre cabinet de courtage/);
  }
  assert.match(load(read('dist/conditions-peak-exchange/index.html'))('main').text(),/défendable/);

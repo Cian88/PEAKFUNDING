@@ -8,7 +8,11 @@ import Sommaire from '../../components/Sommaire.astro';
 import { documentAvecSommaire } from '../../lib/document.mjs';
 import { cleTheme, dateISO, trierArticles } from '../../lib/editorial.mjs';
 import { visuelsArticles } from '../../data/visuels-articles';
+import { checkoutURL, ebook, ebookPrice } from '../../data/ebook';
 import { article as schemaArticle, faqPage, filAriane, SITE } from '../../lib/seo';
+
+const livre = ebook('fr');
+const livreOuvert = Boolean(checkoutURL('fr'));
 
 export function getStaticPaths() {
   return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
@@ -19,7 +23,7 @@ const corps = import.meta.glob('../../contenu-articles/*.html', { query: '?raw',
 const html = corps[`../../contenu-articles/${article.slug}.html`];
 // Old v1 article URLs are adapted only in the rendered copy; the source stays intact.
 const htmlAvecLiens = html.replace(/href=(["'])article-([a-z0-9-]+)\.html\1/g, (match, quote, slug) =>
-  articles.some(a => a.slug === slug) ? `href=${quote}/actualites/${slug}${quote}` : match);
+  articles.some(a => a.slug === slug) ? `href=${quote}/actualites/${slug}/${quote}` : match);
 const document = documentAvecSommaire(htmlAvecLiens);
 const categorie = article.avant[1];
 // Same theme first, so each guide links to its own cluster before the rest of the newsroom.
@@ -44,7 +48,7 @@ const schema = [
 <Base title={`${article.title} | PEAK FUNDING`} description={article.description || article.apres[2]} image={image} publie={dateISO(date)} auteur={auteur} schema={schema}>
   <article class="contenu section">
     <nav aria-label="Fil d’Ariane" class="eyebrow normal-case tracking-normal mx-auto max-w-[760px]">
-      <a href="/" class="hover:text-encre">Accueil</a> <span aria-hidden="true">/</span> <a href="/actualites" class="hover:text-encre">Actualités</a>
+      <a href="/" class="hover:text-encre">Accueil</a> <span aria-hidden="true">/</span> <a href="/actualites/" class="hover:text-encre">Actualités</a>
     </nav>
     <div class="mx-auto mt-10 max-w-[760px]">
       <p class="eyebrow">{categorie} · {lecture}</p>
@@ -77,11 +81,12 @@ const schema = [
       {assurance
         ? <div class="mt-7 flex flex-wrap gap-3"><a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener" class="btn-cuivre">Comparer mon assurance emprunteur ↗<span class="sr-only"> (nouvel onglet)</span></a><a href="/expertises/insure/" class="btn-fantome">Découvrir PEAK INSURE</a></div>
         : <a href="/peak-exchange/" class="btn-cuivre mt-7">RDV PEAK EXCHANGE · 299 € TTC ↗</a>}
+      {livreOuvert && <p class="corps mt-5"><a href="/livre/" class="underline underline-offset-4">{`Lire le guide « ${livre.title} » · ${ebookPrice('fr')}`} ↗</a></p>}
       </div>
     </div>
     <section class="mt-16 border-t border-trait pt-10" aria-labelledby="suite-lecture">
-      <div class="flex flex-wrap items-end justify-between gap-4"><h2 id="suite-lecture" class="titre">Poursuivre la réflexion.</h2><a href="/actualites" class="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">Toutes les analyses →</a></div>
-      <ul class="mt-8 grid gap-8 md:grid-cols-3">{suggestions.map(a => <li class="border-t border-trait pt-5"><a href={`/actualites/${a.slug}`} class="group block"><p class="eyebrow">{a.avant[1]}</p><h3 class="sous-titre mt-3 group-hover:underline underline-offset-4">{a.title} <span aria-hidden="true">↗</span></h3></a></li>)}</ul>
+      <div class="flex flex-wrap items-end justify-between gap-4"><h2 id="suite-lecture" class="titre">Poursuivre la réflexion.</h2><a href="/actualites/" class="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">Toutes les analyses →</a></div>
+      <ul class="mt-8 grid gap-8 md:grid-cols-3">{suggestions.map(a => <li class="border-t border-trait pt-5"><a href={`/actualites/${a.slug}/`} class="group block"><p class="eyebrow">{a.avant[1]}</p><h3 class="sous-titre mt-3 group-hover:underline underline-offset-4">{a.title} <span aria-hidden="true">↗</span></h3></a></li>)}</ul>
     </section>
   </article>
 </Base>

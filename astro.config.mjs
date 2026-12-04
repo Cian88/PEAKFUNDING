@@ -20,11 +20,12 @@ const ANCIENNES = {
   'expertise-estate.html': '/expertises/estate/', 'expertise-immo.html': '/expertises/estate/',
   'expertise-pro.html': '/expertises/pro/', 'expertise-pim.html': '/expertises/pim/',
   'expertise-insure.html': '/expertises/insure/',
+  'partenaires.html': '/#partenaires', 'politique-rgpd.html': '/politique-de-confidentialite/',
   ...Object.fromEntries(articles.map((a) => [`article-${a.slug}.html`, `/actualites/${a.slug}/`])),
 };
-const redirects = Object.fromEntries(Object.entries(ANCIENNES).flatMap(([ancien, cible]) => [
-  [`/${ancien}`, cible], [`/en/${ancien}`, `/en${cible}`],
-]));
+const redirects = Object.fromEntries([['/partenaires', '/#partenaires'], ['/en/partenaires', '/en/#partenaires']].concat(Object.entries(ANCIENNES).flatMap(([ancien, cible]) => [
+  [`/${ancien}`, cible], [`/en/${ancien}`, cible.startsWith('/#') ? `/en/${cible.slice(1)}` : `/en${cible}`],
+])));
 
 // Astro écrit chaque redirection dans <ancien>.html/index.html : on la ramène au fichier <ancien>.html,
 // que GitHub Pages sert directement (sans renvoi supplémentaire vers une barre oblique).
@@ -34,7 +35,7 @@ const aplatirRedirections = {
   name: 'aplatir-redirections-v1',
   hooks: {
     'astro:build:done': ({ dir }) => {
-      for (const ancien of Object.keys(redirects)) {
+      for (const ancien of Object.keys(redirects).filter((a) => a.endsWith('.html'))) {
         const dossier = fileURLToPath(new URL(`.${ancien}/`, dir));
         const html = readFileSync(`${dossier}index.html`, 'utf8');
         rmSync(dossier, { recursive: true });
