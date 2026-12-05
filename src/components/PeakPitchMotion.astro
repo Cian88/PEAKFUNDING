@@ -25,7 +25,7 @@ const t = fr ? {
   phases: ['Questionnaire', 'Rapprochement', 'Livrables', 'Contrôle'],
   qTitre: 'Votre projet', continuer: 'Continuer',
   coherence: 'Contrôles de cohérence',
-  controles: ['285 000 + 20 000 + 24 000 = 329 000 €', '329 000 − 45 000 = 284 000 €', '284 000 € · 25 ans · 3,5 % → 1 422 € / mois'],
+  controles: ['285 000 + 20 000 + 24 000 = 329 000 €', '329 000 − 45 000 = 284 000 €', '284 000 € sur 25 ans à 3,5 % : 1 422 € / mois'],
   pdf: '3 PDF prêts à présenter',
   tampon: ['PEAK PITCH · DOSSIER PRÊT À PRÉSENTER · ', 'PRÊT'],
   fin: { kicker: 'VOTRE DOSSIER EST PRÊT', avant: 'Trois documents,', accent: 'prêts à présenter', apres: 'à votre banque.',
@@ -39,7 +39,7 @@ const t = fr ? {
     piecesSur: 'LISTE DES PIÈCES À FOURNIR', piecesTitre: 'Pièces justificatives par intervenant', piecesMeta: '3 intervenants · 9 pièces · à transmettre par le client à la banque',
     piecesCols: ['Pièce', 'Motif'], presEntete: 'Présentation bancaire' },
   note: {
-    n: '01 · NOTE DE SYNTHÈSE', titre: 'Note de synthèse', meta: ['Acquisition locative', 'Lyon 8e', 'SCI à créer'],
+    n: 'NOTE DE SYNTHÈSE', titre: 'Note de synthèse', meta: ['Acquisition locative', 'Lyon 8e', 'SCI à créer'],
     resume: 'Acquisition, via une SCI à créer, d’un T3 destiné à la location (loyer attendu : 1 050 € par mois). Les deux associés, salariés en CDI, sollicitent un prêt de 284 000 € sur 25 ans.',
     chiffres: [['Prêt demandé', '284 000 €', 'CALCULÉ'], ['Apport', '45 000 €', 'DÉCLARÉ'], ['Mensualité', '1 422 €', 'CALCULÉ'], ['Taux d’effort', '28,2 %', 'CALCULÉ']],
     plan: 'Plan de financement', emplois: [['Prix du bien', '285 000 €'], ['Travaux', '20 000 €'], ['Frais de notaire et de garantie', '24 000 €']], total: ['Total des besoins', '329 000 €'],
@@ -48,7 +48,7 @@ const t = fr ? {
     annexe: 'Annexe : les 64 réponses déclarées',
   },
   pieces: {
-    n: '02 · PIÈCES PAR INTERVENANT', titre: 'Pièces à réunir', resume: '3 intervenants · 9 pièces',
+    n: 'PIÈCES PAR INTERVENANT', titre: 'Pièces à réunir', resume: '3 intervenants · 9 pièces',
     intervenants: [
       { sigle: 'E1', nom: 'Emprunteur 1', role: 'Salarié en CDI', pieces: [['Pièce d’identité', 'Identité'], ['3 derniers bulletins de salaire', 'Revenus'], ['2 derniers avis d’imposition', 'Revenus'], ['Relevés de comptes, 3 mois', 'Gestion']] },
       { sigle: 'E2', nom: 'Co-emprunteur', role: 'Salariée en CDI', pieces: [['Pièce d’identité', 'Identité'], ['Contrat de travail', 'Stabilité'], ['Justificatif d’épargne', 'Apport']] },
@@ -56,14 +56,14 @@ const t = fr ? {
     ] as Intervenant[],
   },
   pres: {
-    n: '03 · PRÉSENTATION BANCAIRE', titre: 'Acquisition d’un T3 locatif', sous: 'Demande de financement · 284 000 € sur 25 ans',
+    n: 'PRÉSENTATION BANCAIRE', titre: 'Acquisition d’un T3 locatif', sous: 'Demande de financement · 284 000 € sur 25 ans',
     parties: ['La demande', 'Les emprunteurs', 'Le bien', 'Les revenus', 'Le plan de financement', 'L’analyse', 'La synthèse'],
     anneau: 'Besoins', legende: [['Prêt', '284 000 €'], ['Apport', '45 000 €']], diapo: '1 / 7',
     bandeau: 'Présentation bancaire', chips: [['Prêt', '284 000 €'], ['Durée', '25 ans'], ['Apport', '14 %']], bien: 'T3 · 68 m² · 2e étage',
-    d2: { n: '05 · LE PLAN DE FINANCEMENT', titre: 'Emplois et ressources', emplois: 'Emplois', ressources: 'Ressources',
+    d2: { n: 'LE PLAN DE FINANCEMENT', titre: 'Emplois et ressources', emplois: 'Emplois', ressources: 'Ressources',
       e: [['Prix du bien', '285 000 €'], ['Travaux', '20 000 €'], ['Frais de notaire et de garantie', '24 000 €']],
       r: [['Apport personnel', '45 000 €'], ['Prêt immobilier', '284 000 €']], total: ['Total', '329 000 €'] },
-    d3: { n: '06 · L’ANALYSE', titre: 'Revenus et charges mensuels',
+    d3: { n: 'L’ANALYSE', titre: 'Revenus et charges mensuels',
       barres: [['Revenus nets', '4 300 €', 85], ['Loyer pondéré à 70 %', '735 €', 15], ['Mensualité du prêt', '1 422 €', 28]] as [string, string, number][],
       jauge: 'Taux d’effort', repere: 'REPÈRE HCSF : 35 %', couverture: ['Part de la mensualité couverte par le loyer', '74 %'] },
     pied: 'Dossier PP-2611 · Exemple illustratif',
@@ -86,7 +86,7 @@ const t = fr ? {
   phases: ['Questionnaire', 'Reconciliation', 'Deliverables', 'Check'],
   qTitre: 'Your project', continuer: 'Continue',
   coherence: 'Consistency checks',
-  controles: ['285,000 + 20,000 + 24,000 = €329,000', '329,000 − 45,000 = €284,000', '€284,000 · 25 yrs · 3.5% → €1,422 / month'],
+  controles: ['285,000 + 20,000 + 24,000 = €329,000', '329,000 − 45,000 = €284,000', '€284,000 over 25 yrs at 3.5%: €1,422 / month'],
   pdf: '3 PDFs ready to present',
   tampon: ['PEAK PITCH · FILE READY TO PRESENT · ', 'READY'],
   fin: { kicker: 'YOUR APPLICATION IS READY', avant: 'Three documents,', accent: 'ready to present', apres: 'to your bank.',
@@ -100,7 +100,7 @@ const t = fr ? {
     piecesSur: 'LIST OF DOCUMENTS TO PROVIDE', piecesTitre: 'Supporting documents per party', piecesMeta: '3 parties · 9 documents · to be sent to the bank by the client',
     piecesCols: ['Document', 'Purpose'], presEntete: 'Bank presentation' },
   note: {
-    n: '01 · SUMMARY NOTE', titre: 'Summary note', meta: ['Buy-to-let', 'Lyon 8th', 'SCI to be formed'],
+    n: 'SUMMARY NOTE', titre: 'Summary note', meta: ['Buy-to-let', 'Lyon 8th', 'SCI to be formed'],
     resume: 'Purchase, through an SCI to be formed, of a two-bedroom flat to let (expected rent: €1,050 a month). The two partners, both permanent employees, request a €284,000 loan over 25 years.',
     chiffres: [['Loan requested', '€284,000', 'CALCULATED'], ['Contribution', '€45,000', 'DECLARED'], ['Monthly payment', '€1,422', 'CALCULATED'], ['Debt ratio', '28.2%', 'CALCULATED']],
     plan: 'Financing plan', emplois: [['Property price', '€285,000'], ['Works', '€20,000'], ['Notary and guarantee fees', '€24,000']], total: ['Total requirement', '€329,000'],
@@ -109,7 +109,7 @@ const t = fr ? {
     annexe: 'Appendix: the 64 declared answers',
   },
   pieces: {
-    n: '02 · DOCUMENTS PER PARTY', titre: 'Documents to gather', resume: '3 parties · 9 documents',
+    n: 'DOCUMENTS PER PARTY', titre: 'Documents to gather', resume: '3 parties · 9 documents',
     intervenants: [
       { sigle: 'B1', nom: 'Borrower 1', role: 'Permanent employee', pieces: [['ID document', 'Identity'], ['Last 3 payslips', 'Income'], ['Last 2 tax notices', 'Income'], ['Bank statements, 3 months', 'Management']] },
       { sigle: 'B2', nom: 'Co-borrower', role: 'Permanent employee', pieces: [['ID document', 'Identity'], ['Employment contract', 'Stability'], ['Proof of savings', 'Contribution']] },
@@ -117,14 +117,14 @@ const t = fr ? {
     ] as Intervenant[],
   },
   pres: {
-    n: '03 · BANK PRESENTATION', titre: 'Purchase of a flat to let', sous: 'Financing request · €284,000 over 25 years',
+    n: 'BANK PRESENTATION', titre: 'Purchase of a flat to let', sous: 'Financing request · €284,000 over 25 years',
     parties: ['The request', 'The borrowers', 'The property', 'Income', 'Financing plan', 'Analysis', 'Summary'],
     anneau: 'Requirement', legende: [['Loan', '€284,000'], ['Contribution', '€45,000']], diapo: '1 / 7',
     bandeau: 'Bank presentation', chips: [['Loan', '€284,000'], ['Term', '25 years'], ['Contribution', '14%']], bien: '2-bed · 68 m² · 2nd floor',
-    d2: { n: '05 · FINANCING PLAN', titre: 'Uses and sources', emplois: 'Uses', ressources: 'Sources',
+    d2: { n: 'FINANCING PLAN', titre: 'Uses and sources', emplois: 'Uses', ressources: 'Sources',
       e: [['Property price', '€285,000'], ['Works', '€20,000'], ['Notary and guarantee fees', '€24,000']],
       r: [['Personal contribution', '€45,000'], ['Mortgage loan', '€284,000']], total: ['Total', '€329,000'] },
-    d3: { n: '06 · ANALYSIS', titre: 'Monthly income and charges',
+    d3: { n: 'ANALYSIS', titre: 'Monthly income and charges',
       barres: [['Net income', '€4,300', 85], ['Rent weighted at 70%', '€735', 15], ['Loan payment', '€1,422', 28]] as [string, string, number][],
       jauge: 'Debt ratio', repere: 'HCSF BENCHMARK: 35%', couverture: ['Share of the payment covered by rent', '74%'] },
     pied: 'File PP-2611 · Illustrative example',
@@ -149,12 +149,11 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   </div>
   <div class="pp-grille">
     <div class="pp-cabinet">
-      <p class="eyebrow text-cuivre-clair">{t.eyebrow}</p>
       <h1 id="pp-titre">{t.h1}</h1>
       <p class="pp-texte">{t.texte}</p>
       <div class="pp-actions">
         <a href="#simulateur" class="btn-fantome">{t.cta1}</a>
-        <a href="#expertises" class="btn-fantome gap-2">{t.cta2} <span aria-hidden="true">↓</span></a>
+        <a href="#expertises" class="btn-fantome gap-2">{t.cta2}</a>
       </div>
     </div>
 
@@ -163,18 +162,18 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
         <p class="sr-only">{t.sr}</p>
         <div class="pp-plateau" aria-hidden="true">
           <div class="pp-entete"><span>{t.scene}</span><span>{t.exemple}</span></div>
-          <ol class="pp-phases">{t.phases.map((ph, i) => <li style={`--t:${[0, 6.3, 11.4, 25.8].map(v => +(v * 1.35).toFixed(2))[i]}s`}><span>{`0${i + 1}`}</span>{ph}</li>)}</ol>
+          <ol class="pp-phases">{t.phases.map((ph, i) => <li style={`--t:${[0, 6.3, 11.4, 25.8].map(v => +(v * 1.35).toFixed(2))[i]}s`}>{ph}</li>)}</ol>
           <i class="pp-phases-ligne"><b></b></i>
 
           <div class="pp-carte pp-q">
             <div class="pp-q-tete"><p class="pp-carte-titre">{t.questionnaire}</p><b class="pp-compteur">{t.etape}&nbsp;</b></div>
             <div class="pp-rail">{Array.from({ length: 8 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
             <div class="pp-q-corps">
-              <ol class="pp-q-etapes">{Array.from({ length: 8 }, (_, i) => <li style={`--i:${i}`}>{`0${i + 1}`}</li>)}</ol>
+              <ol class="pp-q-etapes">{Array.from({ length: 8 }, (_, i) => <li style={`--i:${i}`}></li>)}</ol>
               <div>
                 <p class="pp-q-titre">{t.qTitre}</p>
                 <div class="pp-champs">{t.reponses.map(([q, r], i) => <div class="pp-champ" style={`--i:${i}`}><span>{q}</span><b><em>{r}</em></b></div>)}</div>
-                <p class="pp-continuer">{t.continuer} →</p>
+                <p class="pp-continuer">{t.continuer}</p>
               </div>
             </div>
           </div>
@@ -197,7 +196,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
                   <p class="pp-pres-titre">{t.pres.titre}</p>
                   <p class="pp-pres-sous">{t.pres.sous}</p>
                   <p class="pp-chips">{t.pres.chips.map(([l, v]) => <span><small>{l}</small>{v}</span>)}</p>
-                  <ol class="pp-sommaire">{t.pres.parties.map((p, i) => <li class={i === 0 ? 'actif' : ''}><span>{String(i + 1).padStart(2, '0')}</span>{p}</li>)}</ol>
+                  <ol class="pp-sommaire">{t.pres.parties.map((p, i) => <li class={i === 0 ? 'actif' : ''}>{p}</li>)}</ol>
                 </div>
                 <figure class="pp-immeuble pp-el" style="--k:1">
                   <svg viewBox="0 0 120 100">
@@ -230,7 +229,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
                   <p><b>329 k€</b><span>{t.pres.anneau}</span></p>
                   <ul>{t.pres.legende.map(([l, v], i) => <li class={i ? 'apport' : 'pret'}><i></i>{l}<b>{v}</b></li>)}</ul>
                 </div>
-                <p class="pp-diapo-pied"><span>{t.pres.pied}</span><span>05 / 07</span></p>
+                <p class="pp-diapo-pied"><span>{t.pres.pied}</span></p>
               </div>
               <div class="pp-diapo d3">
                 <div>
@@ -244,7 +243,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
                   <p><b>{fr ? '28,2 %' : '28.2%'}</b><span>{t.pres.d3.jauge}</span></p>
                   <small>{t.pres.d3.repere}</small>
                 </div>
-                <p class="pp-diapo-pied"><span>{t.pres.pied}</span><span>06 / 07</span></p>
+                <p class="pp-diapo-pied"><span>{t.pres.pied}</span></p>
               </div>
             </div>
             <div class="pp-vignettes pp-el" style="--k:2">{Array.from({ length: 7 }, (_, i) => <i class={i === 0 ? 'actif' : ''}><b></b><b></b></i>)}</div>
@@ -339,7 +338,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
           <p class="pp-promesse">{t.promesse}</p>
         </div>
         <p class="pp-prix">99&nbsp;€<small>{t.mentions}</small></p>
-        <a class="btn-cuivre gap-4" href={L('/peak-pitch/')}>{t.decouvrir} <span aria-hidden="true">↗</span></a>
+        <a class="btn-cuivre gap-4" href={L('/peak-pitch/')}>{t.decouvrir}</a>
         <p class="pp-banques">{t.banques}</p>
       </div>
     </div>
@@ -348,7 +347,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   <div class="pp-pied">
     <p>ORIAS n° 24002546 · {fr ? 'Supervision ACPR' : 'ACPR supervision'}</p>
     <nav aria-label={fr ? 'Poursuivre sur le site' : 'Continue on the website'}>
-      <a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener">{t.assurance} ↗</a>
+      <a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener">{t.assurance}</a>
     </nav>
   </div>
 </section>
@@ -448,10 +447,10 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   .pp-ligne em{width:13cqw;text-align:right;font:normal 1.4cqw var(--font-mono);letter-spacing:.06em;color:#d9a47c}
 
   /* ── Documents : papier, bandeau de marque, contenu réel ── */
-  .pp-doc{position:absolute;overflow:hidden;border-radius:1.2cqw;background:#fbfaf7;color:#111;outline:1px solid #ffffff14;transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+  .pp-doc{position:absolute;overflow:hidden;border-radius:1.2cqw;background:#fafafa;color:#111;outline:1px solid #ffffff14;transition:translate .4s cubic-bezier(.2,.7,.2,1)}
   .pp-doc:hover{translate:0 -1.8cqw}
   .pp-pres{left:20cqw;top:12.5cqw;width:60cqw;height:37.5cqw;display:flex;flex-direction:column;transform:rotate(-1deg);z-index:1}
-  .pp-pieces{left:49cqw;top:37cqw;width:40cqw;height:61cqw;transform:rotate(2deg) scale(.92);z-index:2;background:#f6f4ef}
+  .pp-pieces{left:49cqw;top:37cqw;width:40cqw;height:61cqw;transform:rotate(2deg) scale(.92);z-index:2;background:#f4f4f4}
   .pp-note{left:9cqw;top:36cqw;width:44cqw;height:62cqw;transform:rotate(-2deg) scale(.92);z-index:3;background:#fff}
   .pp-bandeau{display:flex;justify-content:space-between;align-items:center;padding:1.3cqw 2.4cqw;background:#0b0d12;color:#a6a9b3;font:1.05cqw var(--font-mono);letter-spacing:.1em}
   .pp-bandeau span:first-child{display:flex;align-items:center;gap:.8cqw;color:#edeae4}
@@ -461,26 +460,26 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   .pp-doc-titre{margin:.9cqw 0 0;padding-bottom:1.4cqw;border-bottom:.25cqw solid #b87b4f;width:fit-content;font-size:3.1cqw;line-height:1.05;font-weight:300;letter-spacing:-.04em}
 
   .pp-meta{display:flex;flex-wrap:wrap;gap:.6cqw;margin:1.6cqw 0 0}
-  .pp-meta span{padding:.35cqw .9cqw;border:1px solid #e2ded7;border-radius:4cqw;font-size:1.05cqw;color:#3d3f46}
+  .pp-meta span{padding:.35cqw .9cqw;border:1px solid #dedede;border-radius:4cqw;font-size:1.05cqw;color:#3d3f46}
   .pp-resume{margin:1.2cqw 0 0;font-size:1.15cqw;line-height:1.5;color:#3d3f46}
   .pp-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:.6cqw;margin:1.4cqw 0 0}
-  .pp-kpi div{padding:.8cqw .9cqw;border-radius:.8cqw;background:#f2f0eb}
+  .pp-kpi div{padding:.8cqw .9cqw;border-radius:.8cqw;background:#f0f0f0}
   .pp-kpi dt{font-size:.9cqw;white-space:nowrap;color:#62656d}
   .pp-kpi dd{margin:.3cqw 0 .2cqw;font:1.55cqw var(--font-mono);letter-spacing:-.06em;white-space:nowrap;color:#111}
   .pp-kpi small,.pp-capacite small{font:.85cqw var(--font-mono);letter-spacing:.1em;color:#825333}
   .pp-plan{margin-top:1.3cqw}
   .pp-plan-titre{margin:0 0 .6cqw;font:1.05cqw var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#62656d}
-  .pp-plan-ligne{display:flex;justify-content:space-between;margin:0;padding:.35cqw 0;border-bottom:1px solid #eeebe5;font-size:1.15cqw;color:#3d3f46}
+  .pp-plan-ligne{display:flex;justify-content:space-between;margin:0;padding:.35cqw 0;border-bottom:1px solid #ebebeb;font-size:1.15cqw;color:#3d3f46}
   .pp-plan-ligne b{font:400 1.15cqw var(--font-mono);color:#111}
   .pp-plan-ligne.total{border-bottom:0;font-weight:500;color:#111}
-  .pp-barre-financement{display:flex;height:1cqw;margin-top:.8cqw;border-radius:1cqw;overflow:hidden;background:#eeebe5}
+  .pp-barre-financement{display:flex;height:1cqw;margin-top:.8cqw;border-radius:1cqw;overflow:hidden;background:#ebebeb}
   .pp-barre-financement i{display:block;height:100%;transform-origin:left}
   .pp-barre-financement .pret{width:86%;background:#b87b4f}.pp-barre-financement .apport{width:14%;background:#d9c2ad}
   .pp-barre-legende{display:flex;gap:2cqw;margin:.6cqw 0 0;font-size:1cqw;color:#62656d}
   .pp-barre-legende b{font:400 1cqw var(--font-mono);color:#111}
-  .pp-capacite{display:flex;align-items:baseline;gap:1cqw;margin:1.1cqw 0 0;padding:.8cqw 1.1cqw;border:1px solid #e2ded7;border-radius:.8cqw;font-size:1.05cqw;color:#62656d}
+  .pp-capacite{display:flex;align-items:baseline;gap:1cqw;margin:1.1cqw 0 0;padding:.8cqw 1.1cqw;border:1px solid #dedede;border-radius:.8cqw;font-size:1.05cqw;color:#62656d}
   .pp-capacite span{flex:1}.pp-capacite b{font:400 1.5cqw var(--font-mono);color:#111}
-  .pp-annexe{display:flex;justify-content:space-between;margin:1.2cqw 0 0;padding-top:1cqw;border-top:1px solid #eeebe5;font-size:1.05cqw;color:#825333}
+  .pp-annexe{display:flex;justify-content:space-between;margin:1.2cqw 0 0;padding-top:1cqw;border-top:1px solid #ebebeb;font-size:1.05cqw;color:#825333}
 
   .pp-puce{display:inline-block;margin:1.4cqw 0 .4cqw;padding:.35cqw .9cqw;border-radius:4cqw;background:#0b0d12;color:#edeae4;font:1cqw var(--font-mono);letter-spacing:.06em}
   .pp-intervenant{margin-top:1.1cqw}
@@ -488,29 +487,29 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   .pp-qui i{display:grid;place-items:center;width:2.8cqw;height:2.8cqw;border-radius:50%;background:#b87b4f;color:#fff;font:normal .95cqw var(--font-mono)}
   .pp-qui b{font-size:1.3cqw;font-weight:500}
   .pp-qui span{font-size:1.05cqw;color:#62656d}
-  .pp-piece{display:flex;align-items:center;gap:.9cqw;margin:0;padding:.45cqw 0 .45cqw 3.7cqw;border-top:1px solid #e9e5de;font-size:1.12cqw;color:#3d3f46}
+  .pp-piece{display:flex;align-items:center;gap:.9cqw;margin:0;padding:.45cqw 0 .45cqw 3.7cqw;border-top:1px solid #e5e5e5;font-size:1.12cqw;color:#3d3f46}
   .pp-piece .case{flex:0 0 auto;width:1.2cqw;height:1.2cqw;border:1px solid #b87b4f;border-radius:.25cqw}
-  .pp-piece em{margin-left:auto;padding:.15cqw .7cqw;border-radius:4cqw;background:#efe7df;font:normal .9cqw var(--font-mono);color:#825333}
+  .pp-piece em{margin-left:auto;padding:.15cqw .7cqw;border-radius:4cqw;background:#e8e8e8;font:normal .9cqw var(--font-mono);color:#825333}
 
-  .pp-pres{background:#fbfaf7}
+  .pp-pres{background:#fafafa}
   .pp-pres-corps{display:grid;grid-template-columns:1.25fr 1fr;gap:2cqw;padding:2cqw 3cqw 1.2cqw}
   .pp-pres-titre{margin:.8cqw 0 0;font-size:2.8cqw;line-height:1.02;font-weight:300;letter-spacing:-.045em}
   .pp-pres-sous{margin:1cqw 0 0;font-size:1.2cqw;color:#62656d}
   .pp-sommaire{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6cqw;margin:1.4cqw 0 0;padding:0;list-style:none}
-  .pp-sommaire li{display:flex;gap:.8cqw;padding:.35cqw 0;border-top:1px solid #e9e5de;font-size:1.05cqw;color:#3d3f46}
+  .pp-sommaire li{display:flex;gap:.8cqw;padding:.35cqw 0;border-top:1px solid #e5e5e5;font-size:1.05cqw;color:#3d3f46}
   .pp-sommaire li span{font:.95cqw var(--font-mono);color:#b87b4f}
   .pp-sommaire li.actif{color:#111;font-weight:500}
   .pp-anneau{position:relative;display:flex;flex-direction:column;align-items:center}
   .pp-anneau svg{width:12cqw;height:12cqw;transform:rotate(-90deg)}
   .pp-anneau circle{fill:none;stroke-width:5}
-  .pp-anneau .fond{stroke:#eeebe5}
+  .pp-anneau .fond{stroke:#ebebeb}
   .pp-anneau .pret{stroke:#b87b4f;stroke-dasharray:86 100}
   .pp-anneau .apport{stroke:#d9c2ad;stroke-dasharray:14 100;stroke-dashoffset:-86}
   .pp-anneau > p{position:absolute;top:0;height:12cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
   .pp-anneau > p b{font:400 1.9cqw var(--font-mono);letter-spacing:-.05em}
   .pp-anneau > p span{font-size:.95cqw;color:#62656d}
   .pp-anneau ul{width:100%;margin:1cqw 0 0;padding:0;list-style:none}
-  .pp-anneau li{display:flex;align-items:center;gap:.8cqw;padding:.45cqw 0;border-top:1px solid #e9e5de;font-size:1.05cqw;color:#3d3f46}
+  .pp-anneau li{display:flex;align-items:center;gap:.8cqw;padding:.45cqw 0;border-top:1px solid #e5e5e5;font-size:1.05cqw;color:#3d3f46}
   .pp-anneau li i{width:1cqw;height:1cqw;border-radius:50%;background:#b87b4f}.pp-anneau li.apport i{background:#d9c2ad}
   .pp-anneau li b{margin-left:auto;font:400 1.05cqw var(--font-mono);color:#111}
 
@@ -570,29 +569,29 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   .pp-note{border:1px solid #d9d2c6}
   .pp-pieces{border:1px solid #d9d2c6}
   .pp-vignettes{display:flex;gap:.8cqw;padding:.8cqw 3cqw 0}
-  .pp-vignettes i{flex:1;display:flex;flex-direction:column;gap:.4cqw;height:3.4cqw;padding:.6cqw;border:1px solid #e2ded7;border-radius:.4cqw;background:#fff}
+  .pp-vignettes i{flex:1;display:flex;flex-direction:column;gap:.4cqw;height:3.4cqw;padding:.6cqw;border:1px solid #dedede;border-radius:.4cqw;background:#fff}
   .pp-vignettes i.actif{border-color:#b87b4f}
-  .pp-vignettes b{display:block;height:.35cqw;border-radius:1cqw;background:#e2ded7}.pp-vignettes b+b{width:60%}
+  .pp-vignettes b{display:block;height:.35cqw;border-radius:1cqw;background:#dedede}.pp-vignettes b+b{width:60%}
   .pp-vignettes i.actif b:first-child{background:#b87b4f}
 
   .pp-pdf{position:absolute;right:11cqw;bottom:2.6cqw;z-index:4;display:flex;align-items:center;gap:.5cqw;margin:0;padding:1.1cqw 1.8cqw;border:1px solid #2a2f3a;border-radius:40px;background:#0b0d12;font:1.3cqw var(--font-mono);color:#a6a9b3}
   .pp-pdf i{width:1.3cqw;height:1.7cqw;border:1px solid #d9a47c;border-radius:.2cqw}.pp-pdf i:nth-of-type(3){margin-right:.7cqw}
 
   /* ── Pages A4 réalistes ── */
-  .pp-note{height:62.2cqw;display:flex;flex-direction:column;background:#fdfcf9}
-  .pp-pieces{height:56.6cqw;display:flex;flex-direction:column;background:#f9f7f2}
+  .pp-note{height:62.2cqw;display:flex;flex-direction:column;background:#fcfcfc}
+  .pp-pieces{height:56.6cqw;display:flex;flex-direction:column;background:#f7f7f7}
   .pp-tete-doc{display:flex;justify-content:space-between;align-items:flex-start;margin:2.4cqw 3cqw 0;padding-bottom:1cqw;border-bottom:1px solid #d9d3c9;font:.8cqw/1.35 var(--font-mono);letter-spacing:.06em;color:#62656d;text-align:right}
   .pp-logo{display:flex;align-items:center;gap:.6cqw;font:500 1cqw var(--font-sans);letter-spacing:.14em;color:#111}
   .pp-logo svg{width:1.6cqw;height:1.4cqw;fill:none;stroke:#b87b4f;stroke-width:1.6;stroke-linejoin:round}
   .pp-page{flex:1;padding:1.8cqw 3cqw 0}
   .pp-surtitre{margin:0;font:.85cqw var(--font-mono);letter-spacing:.14em;color:#825333}
   .pp-titre-doc{margin:.6cqw 0 0;font-size:2.15cqw;line-height:1.1;font-weight:400;letter-spacing:-.03em;color:#111}
-  .pp-sous-doc{margin:.6cqw 0 0;padding-bottom:1cqw;border-bottom:1px solid #e6e1d8;font-size:.95cqw;color:#62656d}
+  .pp-sous-doc{margin:.6cqw 0 0;padding-bottom:1cqw;border-bottom:1px solid #e1e1e1;font-size:.95cqw;color:#62656d}
   .pp-h{margin:1.2cqw 0 .4cqw;font-size:1.1cqw;font-weight:500;color:#111}
   .pp-texte-doc{margin:0;font-size:1cqw;line-height:1.55;text-align:justify;hyphens:auto;color:#3d3f46}
   .pp-tableau{width:100%;border-collapse:collapse;font-size:.95cqw;color:#3d3f46}
   .pp-tableau th{padding:.35cqw 0;border-bottom:1px solid #111;font:.75cqw var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:#62656d}
-  .pp-tableau td{padding:.36cqw 0;border-bottom:1px solid #ebe6dd}
+  .pp-tableau td{padding:.36cqw 0;border-bottom:1px solid #e6e6e6}
   .pp-tableau th:nth-child(2),.pp-tableau td:nth-child(2){text-align:right;font-family:var(--font-mono);letter-spacing:-.03em;color:#111}
   .pp-tableau th:nth-child(3),.pp-tableau td:nth-child(3){padding-left:1.5cqw;text-align:right;font-size:.8cqw;color:#825333}
   .pp-tableau tr.total td{border-bottom:0;border-top:1px solid #111;font-weight:500;color:#111}
@@ -600,48 +599,48 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   .pp-tableau-pieces th:nth-child(1),.pp-tableau-pieces td:nth-child(1){width:2cqw}
   .pp-tableau-pieces th:nth-child(2),.pp-tableau-pieces td:nth-child(2){text-align:left;font-family:var(--font-sans);letter-spacing:0;color:#3d3f46}
   .pp-tableau-pieces td:nth-child(3){font-family:var(--font-mono)}
-  .pp-tableau-pieces tr.groupe td{padding:.55cqw .6cqw;border-bottom:0;background:#efe9df;font-size:.9cqw;color:#3d3f46}
+  .pp-tableau-pieces tr.groupe td{padding:.55cqw .6cqw;border-bottom:0;background:#eaeaea;font-size:.9cqw;color:#3d3f46}
   .pp-tableau-pieces tr.groupe b{font-weight:500;color:#111}
   .pp-tableau-pieces tbody + tbody tr.groupe td{border-top:.8cqw solid transparent;background-clip:padding-box}
   .pp-tableau .case{display:block;width:1cqw;height:1cqw;border:1px solid #825333;border-radius:.15cqw}
   .pp-renvoi{margin:.8cqw 0 0;font-size:.8cqw;font-style:italic;color:#62656d}
-  .pp-pied-doc{display:flex;justify-content:space-between;gap:2cqw;white-space:nowrap;margin:0 3cqw 1.4cqw;padding-top:.8cqw;border-top:1px solid #e6e1d8;font:.72cqw var(--font-mono);letter-spacing:.04em;color:#7c808a}
+  .pp-pied-doc{display:flex;justify-content:space-between;gap:2cqw;white-space:nowrap;margin:0 3cqw 1.4cqw;padding-top:.8cqw;border-top:1px solid #e1e1e1;font:.72cqw var(--font-mono);letter-spacing:.04em;color:#7c808a}
   .pp-tete-diapo{display:flex;justify-content:space-between;align-items:center;margin:1.6cqw 3cqw 0;padding-bottom:.8cqw;border-bottom:1px solid #d9d3c9;font:.8cqw var(--font-mono);letter-spacing:.06em;color:#62656d}
   .pp-note .pp-barre-financement{height:.7cqw;margin-top:.9cqw}
   .pp-note .pp-barre-legende{font-size:.85cqw}
 
   /* ── Diapositives de la présentation bancaire ── */
   .pp-diapos{position:relative;flex:0 0 28.6cqw}
-  .pp-diapo{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr 1fr;gap:2cqw;padding:1.8cqw 3cqw 2.2cqw;background:#fbfaf7}
+  .pp-diapo{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr 1fr;gap:2cqw;padding:1.8cqw 3cqw 2.2cqw;background:#fafafa}
   .pp-diapo.d2,.pp-diapo.d3{opacity:0;visibility:hidden}
   .pp-diapo-pied{position:absolute;left:3cqw;right:3cqw;bottom:.4cqw;display:flex;justify-content:space-between;margin:0;font:.8cqw var(--font-mono);letter-spacing:.08em;color:#a6a9b3}
   .pp-diapo-titre{margin:.8cqw 0 0;font-size:2.4cqw;line-height:1.05;font-weight:300;letter-spacing:-.04em}
   .pp-chips{display:flex;gap:.7cqw;margin:1.2cqw 0 0}
-  .pp-chips span{display:flex;flex-direction:column;gap:.15cqw;padding:.5cqw .9cqw;border:1px solid #e2ded7;border-radius:.6cqw;background:#fff;font:1.1cqw var(--font-mono);letter-spacing:-.03em;color:#111}
+  .pp-chips span{display:flex;flex-direction:column;gap:.15cqw;padding:.5cqw .9cqw;border:1px solid #dedede;border-radius:.6cqw;background:#fff;font:1.1cqw var(--font-mono);letter-spacing:-.03em;color:#111}
   .pp-chips small{font:.8cqw var(--font-sans);letter-spacing:0;color:#62656d}
-  .pp-immeuble{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:1cqw;border-radius:1cqw;background:#f2ede6}
+  .pp-immeuble{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:1cqw;border-radius:1cqw;background:#eeeeee}
   .pp-immeuble svg{width:100%;height:19cqw;fill:none;stroke:#b87b4f;stroke-width:.7;stroke-linejoin:round}
   .pp-immeuble [pathLength]{stroke-dasharray:1}
   .pp-immeuble .t3{fill:#e9d3bf}
   .pp-immeuble figcaption{margin-top:.5cqw;font:.9cqw var(--font-mono);letter-spacing:.06em;color:#825333}
   .pp-er{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;margin-top:1.4cqw}
-  .pp-er p{display:flex;justify-content:space-between;gap:.6cqw;min-height:2.2cqw;margin:0;padding:.5cqw 0;border-top:1px solid #e9e5de;font-size:.95cqw;color:#3d3f46}
+  .pp-er p{display:flex;justify-content:space-between;gap:.6cqw;min-height:2.2cqw;margin:0;padding:.5cqw 0;border-top:1px solid #e5e5e5;font-size:.95cqw;color:#3d3f46}
   .pp-er p b{font:400 .95cqw var(--font-mono);color:#111;white-space:nowrap}
   .pp-er p.tete{min-height:0;border:0;font:.85cqw var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#825333}
   .pp-er p.vide{border-color:transparent}
   .pp-er p.tot{border-top:1px solid #111;font-weight:500;color:#111}
   .d2 .pp-anneau{justify-content:flex-start;padding-top:1.6cqw}.d2 .pp-anneau > p{top:1.6cqw}
   .pp-barres{margin-top:1.6cqw}
-  .pp-barres p{display:grid;grid-template-columns:10.5cqw 1fr 5cqw;align-items:center;gap:1cqw;margin:0;padding:.6cqw 0;border-top:1px solid #e9e5de;font-size:.95cqw;color:#3d3f46}
-  .pp-barres i{display:block;height:1.1cqw;border-radius:1cqw;background:#eeebe5;overflow:hidden}
+  .pp-barres p{display:grid;grid-template-columns:10.5cqw 1fr 5cqw;align-items:center;gap:1cqw;margin:0;padding:.6cqw 0;border-top:1px solid #e5e5e5;font-size:.95cqw;color:#3d3f46}
+  .pp-barres i{display:block;height:1.1cqw;border-radius:1cqw;background:#ebebeb;overflow:hidden}
   .pp-barres i b{display:block;height:100%;background:#b87b4f;transform-origin:left}
   .pp-barres p:nth-child(2) i b{background:#d9c2ad}.pp-barres p:nth-child(3) i b{background:#111}
   .pp-barres em{font:normal .95cqw var(--font-mono);text-align:right;color:#111}
-  .pp-couverture{display:flex;justify-content:space-between;align-items:baseline;gap:1cqw;margin:1.2cqw 0 0;padding:.8cqw 1cqw;border-radius:.6cqw;background:#f2ede6;font-size:.95cqw;color:#3d3f46}
+  .pp-couverture{display:flex;justify-content:space-between;align-items:baseline;gap:1cqw;margin:1.2cqw 0 0;padding:.8cqw 1cqw;border-radius:.6cqw;background:#eeeeee;font-size:.95cqw;color:#3d3f46}
   .pp-couverture b{font:400 1.3cqw var(--font-mono);color:#111}
   .pp-jauge{display:flex;flex-direction:column;align-items:center;justify-content:center}
   .pp-jauge svg{width:20cqw;height:11.3cqw;fill:none;stroke-linecap:round}
-  .pp-jauge .fond{stroke:#eeebe5;stroke-width:5}
+  .pp-jauge .fond{stroke:#ebebeb;stroke-width:5}
   .pp-jauge .val{stroke:#b87b4f;stroke-width:5;stroke-dasharray:56.4 100}
   .pp-jauge .repere{stroke:#111;stroke-width:.8}
   .pp-jauge p{display:flex;flex-direction:column;align-items:center;margin:-4.6cqw 0 0}
@@ -738,7 +737,7 @@ const marque = 'M1 13 7 3l3 5 2-3 5 8';
   @keyframes pp-trace1{from{stroke-dashoffset:1}}
   @keyframes pp-fondu-t3{from{fill:transparent}}
   @keyframes pp-diapo{0%{opacity:0;visibility:visible;transform:translateX(5cqw)}14%,86%{opacity:1;visibility:visible;transform:none}100%{opacity:0;visibility:hidden;transform:translateX(-3cqw)}}
-  @keyframes pp-vig{0%,100%{border-color:#e2ded7}12%,88%{border-color:#b87b4f}}
+  @keyframes pp-vig{0%,100%{border-color:#dedede}12%,88%{border-color:#b87b4f}}
   @keyframes pp-remplir{from{transform:scaleX(0)}}
   @keyframes pp-etape{from{color:#4a4f5a}}
   @keyframes pp-etapes{from{--pp-etape:1}to{--pp-etape:8}}

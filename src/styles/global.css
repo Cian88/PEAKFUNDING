@@ -14,12 +14,12 @@
   --color-etoile: #edeae4;
   --color-argent: #a6a9b3;
   --color-brume: #7c808a;
-  --color-cendre: #f2f0eb;
+  --color-cendre: #f0f0f0;
   --color-blanc: #ffffff;
   --color-encre: #111111;
   --color-corps: #3d3f46;
   --color-gris: #62656d;
-  --color-trait: #e2ded7;
+  --color-trait: #dedede;
   --color-cuivre: #b87b4f;
   --color-cuivre-clair: #d9a47c;
   --color-cuivre-profond: #825333;
@@ -181,26 +181,26 @@
 }
 
 /* Active steps remain fully legible, including when motion is disabled. */
-.simulateur-observatoire { padding-bottom:28px; margin-bottom:32px; border-bottom:1px solid #c4c0b8; }
+.simulateur-observatoire { padding-bottom:28px; margin-bottom:32px; border-bottom:1px solid #c1c1c1; }
 .observatoire-widget { color:#111111; }
 .observatoire-entete { display:grid; gap:6px; }
 .observatoire-entete .eyebrow { font-size:11px; color:#85593a; }
 .observatoire-entete time { font-size:13px; color:#3d3f46; text-transform:capitalize; }
 .observatoire-mesures { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px; }
-.observatoire-mesures > div + div { padding-left:20px; border-left:1px solid #c4c0b8; }
+.observatoire-mesures > div + div { padding-left:20px; border-left:1px solid #c1c1c1; }
 .observatoire-mesures dt { font-size:12px; color:#3d3f46; }
 .observatoire-mesures dd { margin-top:8px; font-family:var(--font-mono); font-size:30px; letter-spacing:-.05em; line-height:1.15; white-space:nowrap; }
 .observatoire-mesures dd { font-variant-numeric:tabular-nums; }
 .observatoire-mesures .observatoire-unite { font-size:13px; letter-spacing:0; }
 .observatoire-note { margin-top:18px; font-size:11px; color:#3d3f46; }
-.observatoire-source { margin-top:18px; padding-top:14px; border-top:1px solid #c4c0b8; font-size:11px; line-height:1.6; color:#3d3f46; }
+.observatoire-source { margin-top:18px; padding-top:14px; border-top:1px solid #c1c1c1; font-size:11px; line-height:1.6; color:#3d3f46; }
 .observatoire-source a { display:flex; justify-content:space-between; gap:12px; color:#111111; text-decoration:underline; text-underline-offset:3px; }
 .observatoire-source a:hover { color:#85593a; }
 .observatoire-source p:first-of-type { margin-top:6px; }
 @media (min-width:1024px) {
   .observatoire-widget { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr); gap:20px 32px; align-items:center; }
   .observatoire-mesures { margin:0; }
-  .observatoire-source { grid-column:3; grid-row:1; margin:0; padding:0 0 0 28px; border-top:0; border-left:1px solid #c4c0b8; }
+  .observatoire-source { grid-column:3; grid-row:1; margin:0; padding:0 0 0 28px; border-top:0; border-left:1px solid #c1c1c1; }
   .observatoire-note { grid-column:1 / -1; margin:0; }
 }
 @media (max-width:380px) {
@@ -260,7 +260,7 @@
 /* Surfaces are independent of the canvas, so fields, photos and cards never invert. */
 .fond-scroll :is(.carte-donnee, .simulator-panel, .carte-claire) {
   --color-etoile:#edeae4; --color-argent:#a6a9b3; --color-filet:#2a2f3a;
-  --color-encre:#111111; --color-corps:#3d3f46; --color-gris:#62656d; --color-trait:#e2ded7;
+  --color-encre:#111111; --color-corps:#3d3f46; --color-gris:#62656d; --color-trait:#dedede;
   --color-cuivre-clair:#d9a47c; --color-cuivre-profond:#825333;
 }
 .fond-scroll > section:not(.heros) .btn-fantome { border-color:var(--color-filet); }
@@ -277,14 +277,14 @@
   --color-filet:var(--color-trait); --color-cuivre-clair:var(--color-cuivre-profond);
 }
 main .clair .surface-claire {
-  --color-etoile:#111111; --color-argent:#3d3f46; --color-filet:#c4c0b8;
-  --color-abime:#f6f5f2; --color-ardoise:#ffffff; --color-graphite:#eae7e1;
+  --color-etoile:#111111; --color-argent:#3d3f46; --color-filet:#c1c1c1;
+  --color-abime:#f5f5f5; --color-ardoise:#ffffff; --color-graphite:#e7e7e7;
   --color-cuivre-clair:#85593a; --color-cuivre-profond:#85593a;
   background:#ffffff; color:#111111;
 }
-.clair .etape.active { background:#faf8f3; border-color:#9a6b45; }
+.clair .etape.active { background:#f8f8f8; border-color:#9a6b45; }
 .clair .simulator-panel .champ { color-scheme:light; }
-.clair .simulator-panel form > [aria-live] { background:#f6f5f2; }
+.clair .simulator-panel form > [aria-live] { background:#f5f5f5; }
 main .clair .surface-claire .btn-cuivre { background:#9a6b45; color:#ffffff; }
 main .clair .surface-claire .btn-cuivre:hover { background:#85593a; }
 .partenaire-logo { display: block; object-fit: contain; object-position: left center; }
@@ -314,7 +314,7 @@ main .clair .surface-claire .btn-cuivre:hover { background:#85593a; }
 .simulator-panel form > .simulateur-resultat { gap:16px; min-height:0; }
 .simulator-panel form > .simulateur-resultat > a { margin-block:4px; }
 @media (max-width:1023px) {
-  .simulateur-resume-mobile { display:flex; position:sticky; top:84px; z-index:12; justify-content:space-between; gap:12px; align-items:center; padding:12px 14px; border:1px solid #c4c0b8; border-radius:8px; background:#f6f5f2; color:#111; }
+  .simulateur-resume-mobile { display:flex; position:sticky; top:84px; z-index:12; justify-content:space-between; gap:12px; align-items:center; padding:12px 14px; border:1px solid #c1c1c1; border-radius:8px; background:#f5f5f5; color:#111; }
   .simulateur-resume-mobile > div { display:grid; gap:2px; }
   .simulateur-resume-mobile span, .simulateur-resume-mobile small { font-size:11px; color:#3d3f46; }
   .simulateur-resume-mobile strong { font-family:var(--font-mono); font-size:22px; white-space:nowrap; font-weight:500; }

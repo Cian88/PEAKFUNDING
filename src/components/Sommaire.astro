@@ -4,8 +4,8 @@ interface Props { headings: { id: string; title: string }[] }
 const { headings } = Astro.props;
 const lang = langCourante(Astro.currentLocale);
 const tx = lang === 'en'
-  ? { aria: 'Contents', titre: 'On this page', haut: 'Back to top ↑', ariaMobile: 'Contents (mobile)' }
-  : { aria: 'Sommaire', titre: 'Dans cette page', haut: 'Retour en haut ↑', ariaMobile: 'Sommaire mobile' };
+  ? { aria: 'Contents', titre: 'On this page', haut: 'Back to top', ariaMobile: 'Contents (mobile)' }
+  : { aria: 'Sommaire', titre: 'Dans cette page', haut: 'Retour en haut', ariaMobile: 'Sommaire mobile' };
 ---
 {headings.length > 0 && <aside class="sommaire">
   <nav aria-label={tx.aria} class="hidden border-t border-trait pt-5 lg:block">

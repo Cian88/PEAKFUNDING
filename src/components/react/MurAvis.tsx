@@ -256,7 +256,6 @@ export default function MurAvis({ lang = 'fr', rdvHref, initial = [] }: { lang?:
     <>
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-16 lg:items-end">
         <div>
-          <p className="eyebrow">{t.eyebrow}</p>
           {total > 0
             ? <h2 className="titre mt-4">{t.titre_plein[0]}<br />{t.titre_plein[1]}</h2>
             : <h2 className="titre mt-4">{t.titre_vide}</h2>}
@@ -274,13 +273,12 @@ export default function MurAvis({ lang = 'fr', rdvHref, initial = [] }: { lang?:
             <p className="corps mt-3 max-w-md text-[15px]">{t.avenir_texte}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <span className="pill-invitation">{t.invitation}</span>
-              <a href={rdvHref} className="btn-fantome">{t.parler} <span aria-hidden="true">↗</span></a>
+              <a href={rdvHref} className="btn-fantome">{t.parler}</a>
             </div>
           </div>
           <ol className="avenir-etapes">
             {t.etapes.map((e, i) => (
               <li key={e.titre}>
-                <span className="donnee text-[12px] text-cuivre-clair">0{i + 1}</span>
                 <h4 className="mt-2 text-[16px] font-medium text-etoile">{e.titre}</h4>
                 <p className="corps mt-1.5 text-[13.5px]">{e.texte}</p>
               </li>

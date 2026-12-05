@@ -31,13 +31,12 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
     <div class="heros-voile absolute inset-0 bg-abime opacity-0"></div>
     <div class="contenu heros-contenu relative">
       <div class="heros-texte">
-        <p class="eyebrow heros-fondu text-cuivre-clair">{u.hero_eyebrow}</p>
-        <h1 class="display heros-titre mt-6 text-etoile">
+        <h1 class="display heros-titre text-etoile">
           {u.hero_titre.map((ligne) => <span class="ligne"><span>{ligne}</span></span>)}
         </h1>
         <p class="heros-fondu mt-7 max-w-[530px] text-[17px] leading-[1.6] font-light text-etoile/90">{u.hero_texte}</p>
         <div class="heros-fondu mt-9 flex flex-wrap gap-3">
-          <a href={L('/peak-exchange/')} class="btn-cuivre gap-4">{lang === 'fr' ? 'RDV PEAK EXCHANGE' : 'Book PEAK EXCHANGE'} <span aria-hidden="true">↗</span></a>
+          <a href={L('/peak-exchange/')} class="btn-cuivre gap-4">{lang === 'fr' ? 'RDV PEAK EXCHANGE' : 'Book PEAK EXCHANGE'}</a>
           <a href="#simulateur" class="btn-fantome">{u.hero_cta2}</a>
         </div>
         <p class="heros-fondu mt-5 text-[13px] text-etoile/80">{u.hero_note}</p>
@@ -47,7 +46,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
     <div class="contenu relative pb-7">
       <div class="flex flex-wrap items-center justify-between gap-4 border-t border-etoile/20 pt-5">
         <p class="font-mono text-[10px] tracking-wide text-etoile/75 sm:text-[11px]">{u.hero_orias}</p>
-        <a href="#expertises" class="flex items-center gap-4 text-[12px] text-etoile/90">{u.hero_decouvrir} <span aria-hidden="true">↓</span></a>
+        <a href="#expertises" class="flex items-center gap-4 text-[12px] text-etoile/90">{u.hero_decouvrir}</a>
       </div>
     </div>
   </section>
@@ -73,7 +72,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
   <section id="mission" class="sombre section-sombre">
     <div class="contenu">
       <div class="reveal grid gap-8 lg:grid-cols-2 lg:gap-16 lg:items-end">
-        <div><p class="eyebrow">{u.mission_eyebrow}</p><h2 class="titre mt-4">{u.mission_titre}</h2></div>
+        <div><h2 class="titre">{u.mission_titre}</h2></div>
         <p class="corps text-[18px]">{c.mission.intro}</p>
       </div>
       <div class="mission-composition mt-14">
@@ -81,7 +80,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
           <img src="/img/cabinet-travail.webp" alt={u.mission_alt} width="1600" height="1000" loading="lazy" decoding="async" class="h-full w-full object-cover object-[center_55%]" />
         </figure>
         <ul class="reveal-groupe mission-principes">
-          {c.mission.cartes.map((carte, i) => (<li class="border-t border-filet pt-6"><span class="font-mono text-[12px] text-cuivre-clair">0{i + 1}</span><h3 class="mt-4 text-[18px] font-medium">{carte.titre}</h3><p class="corps mt-2.5 text-[14.5px]">{carte.texte}</p></li>))}
+          {c.mission.cartes.map((carte, i) => (<li class="border-t border-filet pt-6"><h3 class="text-[18px] font-medium">{carte.titre}</h3><p class="corps mt-2.5 text-[14.5px]">{carte.texte}</p></li>))}
         </ul>
       </div>
     </div>
@@ -92,7 +91,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
     <div class="contenu">
       <div class="chapitre-filet reveal" aria-hidden="true"></div>
       <div class="reveal flex flex-wrap items-end justify-between gap-6">
-        <div><p class="eyebrow">{u.exp_eyebrow}</p><h2 class="titre mt-4">{u.exp_titre}</h2></div>
+        <div><h2 class="titre">{u.exp_titre}</h2></div>
       </div>
       <ul class="expertises-lignes mt-14">
         {c.expertises.map((x, i) => (
@@ -102,10 +101,9 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
                 <img src={`/img/ambiance-${x.slug}.webp`} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
               </div>
               <div class="expertise-texte">
-                <p class="eyebrow">0{i + 1} / {x.nom}</p>
-                <h3 class="mt-4 text-[26px] leading-[1.15] font-light lg:text-[32px]">{x.accroche}</h3>
+                <h3 class=" text-[26px] leading-[1.15] font-light lg:text-[32px]">{x.accroche}</h3>
                 <p class="corps mt-3 text-[15px]">{x.texte}</p>
-                <span class="mt-6 flex items-center justify-between text-[14px] font-medium">{u.exp_decouvrir} {x.nom}<span class="expertise-fleche flex h-10 w-10 items-center justify-center rounded-full border border-filet" aria-hidden="true">↗</span></span>
+                <span class="mt-6 flex items-center justify-between text-[14px] font-medium">{u.exp_decouvrir} {x.nom}</span>
               </div>
             </a>
           </li>
@@ -116,7 +114,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
         {services(lang).map(({ name, path, detail, price }) => (
           <li class="border-t border-filet">
             <a href={L(path)} class="group block py-5">
-              <h3 class="sous-titre group-hover:underline underline-offset-4">{name} <span aria-hidden="true">↗</span></h3>
+              <h3 class="sous-titre group-hover:underline underline-offset-4">{name}</h3>
               <p class="corps mt-2">{detail}</p>
               <p class="donnee mt-3">{price}</p>
             </a>
@@ -133,8 +131,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
       <div class="chapitre-filet reveal" aria-hidden="true"></div>
       <div class="reveal simulateur-intro">
         <div>
-        <p class="eyebrow">{u.sim_eyebrow}</p>
-        <h2 id="sim-titre" class="titre mt-4">{u.sim_titre}</h2>
+        <h2 id="sim-titre" class="titre">{u.sim_titre}</h2>
         </div>
         <p class="corps max-w-md text-[17px] font-light">{u.sim_texte}</p>
       </div>
@@ -151,8 +148,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
     <div class="contenu relative"><div class="chapitre-filet reveal" aria-hidden="true"></div></div>
     <div class="contenu relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
       <div class="lg:sticky lg:top-28 lg:self-start">
-        <p class="eyebrow">{u.methode_eyebrow}</p>
-        <h2 class="titre mt-4" set:html={u.methode_titre}></h2>
+        <h2 class="titre" set:html={u.methode_titre}></h2>
         <p class="corps mt-5 max-w-md">{u.methode_texte}</p>
         <nav aria-label={u.methode_nav} class="relative mt-10 hidden pl-6 lg:block">
           <div class="absolute inset-y-0 left-0 w-px bg-filet" aria-hidden="true"><div data-rail class="absolute inset-0 origin-top bg-cuivre-clair transition-transform duration-500" style="transform:scaleY(.25)"></div></div>
@@ -160,7 +156,6 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
             {c.methode.map((s, i) => (
               <li>
                 <a href={`#etape-${i + 1}`} data-onglet aria-current={i === 0 ? 'step' : undefined} class:list={['onglet flex items-baseline gap-4 py-1', { active: i === 0 }]}>
-                  <span class="font-mono text-[12px] text-cuivre-clair">0{i + 1}</span>
                   <span class="text-[17px] lg:text-[19px]">{s.titre}</span>
                 </a>
               </li>
@@ -171,10 +166,9 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
       <div class="grid gap-6">
         {c.methode.map((s, i) => (
           <article id={`etape-${i + 1}`} data-etape class="etape carte-donnee flex scroll-mt-28 flex-col justify-center gap-5 lg:min-h-[340px] lg:p-10">
-            <span class="eyebrow text-argent">{u.methode_etape} 0{i + 1} · {s.titre}</span>
+            <h3 class="text-[15px] font-medium text-argent">{s.titre}</h3>
             <MethodeSchema etape={i} />
             <p class="text-[22px] leading-[1.45] font-light text-etoile lg:text-[26px]">{s.texte}</p>
-            <div class="mt-4 flex items-center gap-4 border-t border-filet pt-5" aria-hidden="true"><span class="font-mono text-[12px] text-cuivre-clair">0{i + 1} / 04</span><span class="h-px flex-1 bg-filet"></span></div>
           </article>
         ))}
       </div>
@@ -185,7 +179,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
   <section id="equipe" class="clair section-claire scroll-mt-16">
     <div class="contenu">
       <div class="reveal grid gap-8 lg:grid-cols-2 lg:gap-16 lg:items-end">
-        <div><p class="eyebrow">{u.equipe_eyebrow}</p><h2 class="titre mt-4">{u.equipe_titre}</h2></div>
+        <div><h2 class="titre">{u.equipe_titre}</h2></div>
         <p class="corps text-[18px]">{c.equipe.intro}</p>
       </div>
       <ul class="reveal-groupe mt-12 grid gap-6 sm:grid-cols-3">
@@ -201,14 +195,13 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
         ))}
       </ul>
       <div id="partenaires" class="reveal mt-20 scroll-mt-16 border-t border-trait pt-14">
-        <p class="eyebrow">{u.part_eyebrow}</p>
-        <h2 class="titre mt-4">{u.part_titre}</h2>
+        <h2 class="titre">{u.part_titre}</h2>
         <ul class="mt-10 grid gap-4 md:grid-cols-2">
           {c.partenaires.map((p) => (
             <li class="carte-claire flex flex-col p-7">
               <div class="partenaire-marque"><img src={p.nom === 'PRIVEOS' ? '/img/priveos-logo.svg' : '/img/edilos-logo.svg'} alt={p.nom} data-partenaire={p.nom.toLowerCase()} class="partenaire-logo" loading="lazy" /></div>
               <p class="corps mt-6 text-[15px]">{p.texte}</p>
-              <a href={p.url} rel="noopener" class="mt-auto inline-block pt-6 text-[14px] font-medium underline underline-offset-4 decoration-trait hover:decoration-cuivre-profond">{u.part_decouvrir} {p.nom} →</a>
+              <a href={p.url} rel="noopener" class="mt-auto inline-block pt-6 text-[14px] font-medium underline underline-offset-4 decoration-trait hover:decoration-cuivre-profond">{u.part_decouvrir} {p.nom}</a>
             </li>
           ))}
         </ul>
@@ -225,8 +218,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
     <div class="grille"></div>
     <div class="contenu relative grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <div class="reveal">
-        <p class="eyebrow">{u.faq_eyebrow}</p>
-        <h2 class="titre mt-4">{u.faq_titre}</h2>
+        <h2 class="titre">{u.faq_titre}</h2>
         <p class="corps mt-6 max-w-sm">{u.faq_texte}</p>
         <a href={L('/peak-exchange/')} class="btn-fantome mt-6">{u.faq_cta}</a>
       </div>
@@ -246,8 +238,7 @@ const portrait = (photo: string) => `/img/portrait-${photo.includes('valentin') 
     <div class="contenu py-20">
       <div class="reveal carte-donnee grid gap-8 overflow-hidden p-0 lg:grid-cols-[1.2fr_0.8fr]">
         <div class="p-8 lg:p-12">
-          <p class="eyebrow">{u.bandeau_eyebrow}</p>
-          <h2 class="titre mt-4">{u.bandeau_titre}</h2>
+          <h2 class="titre">{u.bandeau_titre}</h2>
           <p class="corps mt-4 max-w-lg text-[17px]">{u.bandeau_texte}</p><p class="mt-4 max-w-lg text-[13px] leading-relaxed text-argent">{exchangeCredit[lang]}</p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href={L('/peak-exchange/')} class="btn-cuivre">{u.bandeau_cta1}</a>

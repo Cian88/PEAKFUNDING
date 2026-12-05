@@ -45,10 +45,9 @@ const guides = articles.filter((a) => {
   {e.pourQui && (
     <section class="border-t border-trait">
       <div class="contenu section reveal">
-        <p class="eyebrow">{eu.pourQui}</p>
-        <h2 class="titre mt-3 max-w-2xl">{e.pourQui.titre}</h2>
+        <h2 class="titre max-w-2xl">{e.pourQui.titre}</h2>
         <ul class="reveal-groupe mt-10 grid gap-8 md:grid-cols-3">
-          {e.pourQui.cibles.map((cible, i) => (<li class="border-t border-trait pt-6"><span class="donnee text-[12px] text-cuivre-profond">0{i + 1}</span><h3 class="sous-titre mt-5">{cible.titre}</h3><p class="corps mt-3 text-[15px]">{cible.texte}</p></li>))}
+          {e.pourQui.cibles.map((cible, i) => (<li class="border-t border-trait pt-6"><h3 class="sous-titre">{cible.titre}</h3><p class="corps mt-3 text-[15px]">{cible.texte}</p></li>))}
         </ul>
       </div>
     </section>
@@ -65,10 +64,10 @@ const guides = articles.filter((a) => {
   <section class="sombre border-t border-filet">
     <div class="grille"></div>
     <div class="contenu section-sombre relative grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-      <div class="reveal lg:sticky lg:top-28 lg:self-start"><p class="eyebrow">{eu.concretement}</p><h2 class="titre mt-4" set:html={eu.concretement_titre}></h2><p class="corps mt-6 text-[17px]">{e.concretement.intro}</p></div>
+      <div class="reveal lg:sticky lg:top-28 lg:self-start"><h2 class="titre" set:html={eu.concretement_titre}></h2><p class="corps mt-6 text-[17px]">{e.concretement.intro}</p></div>
       <ol class="reveal-groupe grid gap-4 sm:grid-cols-2">
         {e.concretement.points.map((p, i) => (
-          <li class="carte-donnee"><p class="donnee text-[13px] text-cuivre-clair">0{i + 1}</p><h3 class="mt-5 text-[18px] font-medium leading-snug">{p.titre}</h3><p class="corps mt-3 text-[15px]">{p.texte}</p></li>
+          <li class="carte-donnee"><h3 class="text-[18px] font-medium leading-snug">{p.titre}</h3><p class="corps mt-3 text-[15px]">{p.texte}</p></li>
         ))}
       </ol>
     </div>
@@ -76,8 +75,7 @@ const guides = articles.filter((a) => {
 
   <section class="border-t border-trait bg-blanc">
     <div class="contenu section">
-      <p class="eyebrow">{eu.comment}</p>
-      <h2 class="titre mt-3 max-w-2xl">{e.comment.titre}</h2>
+      <h2 class="titre max-w-2xl">{e.comment.titre}</h2>
       <ol class="reveal-groupe mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {e.comment.etapes.map((s, i) => (
           <li class="border-t border-trait pt-5"><p class="donnee text-[13px] text-gris">{eu.etape} {i + 1}</p><h3 class="mt-2 text-[18px] font-medium">{s.titre}</h3><p class="corps mt-2 text-[15px]">{s.texte}</p></li>
@@ -89,11 +87,10 @@ const guides = articles.filter((a) => {
   {guides.length > 0 && (
     <section class="border-t border-trait" aria-labelledby="guides-expertise">
       <div class="contenu section">
-        <p class="eyebrow">{eu.guides_eyebrow}</p>
-        <h2 id="guides-expertise" class="titre mt-3 max-w-2xl">{e.slug === 'estate' ? (lang === 'fr' ? 'Préparer votre dossier de prêt immobilier' : 'Prepare your French mortgage application') : eu.guides_titre}</h2>
-        {e.slug === 'estate' && PEAK_PITCH_OUVERT && <a href={L('/peak-pitch/')} class="mt-5 inline-block underline underline-offset-4">{lang === 'fr' ? 'Préparer mon dossier avec PEAK PITCH' : 'Prepare my application with PEAK PITCH'} ↗</a>}
+        <h2 id="guides-expertise" class="titre max-w-2xl">{e.slug === 'estate' ? (lang === 'fr' ? 'Préparer votre dossier de prêt immobilier' : 'Prepare your French mortgage application') : eu.guides_titre}</h2>
+        {e.slug === 'estate' && PEAK_PITCH_OUVERT && <a href={L('/peak-pitch/')} class="mt-5 inline-block underline underline-offset-4">{lang === 'fr' ? 'Préparer mon dossier avec PEAK PITCH' : 'Prepare my application with PEAK PITCH'}</a>}
         <ul class="mt-10 grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {guides.map((a) => (<li class="border-t border-trait pt-5"><a href={L(`/actualites/${a.slug}/`)} class="group block"><h3 class="text-[17px] font-medium leading-snug group-hover:underline underline-offset-4">{a.title} <span aria-hidden="true">↗</span></h3><p class="corps mt-2 text-[14.5px]">{a.description}</p></a></li>))}
+          {guides.map((a) => (<li class="border-t border-trait pt-5"><a href={L(`/actualites/${a.slug}/`)} class="group block"><h3 class="text-[17px] font-medium leading-snug group-hover:underline underline-offset-4">{a.title}</h3><p class="corps mt-2 text-[14.5px]">{a.description}</p></a></li>))}
         </ul>
       </div>
     </section>
@@ -101,7 +98,7 @@ const guides = articles.filter((a) => {
 
   <section class="border-t border-trait">
     <div class="contenu section grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-      <div><p class="eyebrow">{eu.faq_eyebrow}</p><h2 class="titre mt-3">{eu.faq_titre}</h2></div>
+      <div><h2 class="titre">{eu.faq_titre}</h2></div>
       <div class="divide-y divide-trait border-y border-trait">
         {faq.map((q) => (
           <details class="group py-5">

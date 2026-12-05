@@ -147,7 +147,7 @@ export default function SimulateurCapacite({ lang = 'fr' }: { lang?: Lang }) {
     <form className="simulateur-form grid gap-5" onSubmit={(e) => e.preventDefault()} aria-labelledby="sim-titre">
       <div className="simulateur-resume-mobile">
         <div><span>{U.resume}</span><strong>≈ {fmt(r.capacite)}</strong><small>{lang === 'fr' ? 'Apport inclus · estimation' : 'Down payment included · estimate'}</small></div>
-        <a href="#simulation-resultat">{U.voir} ↓</a>
+        <a href="#simulation-resultat">{U.voir}</a>
       </div>
       <div className="simulateur-saisie grid gap-5">
       <fieldset className="grid gap-2">

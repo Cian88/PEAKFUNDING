@@ -58,6 +58,6 @@ export default function ObservatoireWidget({ lang = 'fr' }: { lang?: Lang }) {
       <div><dt>{T.duree}</dt><dd><span className="sr-only">{data.durationMonths} {T.mois}</span><span className="observatoire-valeur" aria-hidden="true">{Math.round(valeurs.durationMonths)}<span className="observatoire-unite"> {T.mois}</span></span></dd></div>
     </dl>
     <p className="observatoire-note">{T.note}</p>
-    <div className="observatoire-source"><a href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{T.source} <span aria-hidden="true">↗</span><span className="sr-only">{T.onglet}</span></a><p>{T.mensuel}</p><p role="status">{status}</p></div>
+    <div className="observatoire-source"><a href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{T.source}<span className="sr-only">{T.onglet}</span></a><p>{T.mensuel}</p><p role="status">{status}</p></div>
   </aside>;
 }

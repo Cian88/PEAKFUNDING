@@ -28,7 +28,7 @@ export type PeakPitch = {
 const fr: PeakPitch = {
   titre: 'Préparer son dossier de prêt immobilier | PEAK PITCH',
   description: 'Préparez votre dossier de prêt immobilier sans mandat. PEAK PITCH fournit une note, une liste de pièces par personne ou société et une présentation bancaire pour 99 €.',
-  eyebrow: 'PEAK PITCH / PRÉPARATION DU DOSSIER BANCAIRE',
+  eyebrow: 'PEAK PITCH',
   h1: 'Votre dossier.<br/>Présenté comme<br/>la banque l’attend.',
   intro: 'PEAK PITCH est l’outil de PEAK FUNDING pour préparer soi-même un dossier de prêt immobilier en France, pour une résidence principale, un investissement locatif ou un achat en SCI. Vous gardez la main sur votre dossier ; l’outil y applique l’expertise métier du cabinet, la façon dont ses courtiers structurent et présentent un dossier à un comité de crédit, et vous remet trois documents prêts à présenter. 99 € par projet.',
   promesse: {
@@ -72,8 +72,8 @@ const fr: PeakPitch = {
     eyebrow: '1 PROJET / 3 LIVRABLES',
     titre: 'Votre accès PEAK PITCH',
     mentions: ['Paiement unique. Sans abonnement.'],
-    points: ['Questionnaire guidé en 8 étapes', 'Simulations et analyse des bilans', 'Trois livrables distincts en PDF', 'Aucun mandat, aucun dépôt de pièces', 'Reprise par lien personnel'],
-    bouton: 'Passer au paiement sécurisé ↗',
+    points: ['Un questionnaire guidé en 8 étapes, des simulations et l’analyse des bilans, puis trois livrables distincts en PDF. Aucun mandat, aucun dépôt de pièces ; vous reprenez votre dossier par un lien personnel.'],
+    bouton: 'Passer au paiement sécurisé',
     ouverture: 'Le paiement sera disponible à l’ouverture du service.',
     secondaire: 'Le récapitulatif et les conditions de vente sont présentés avant tout paiement.',
   },
@@ -92,13 +92,13 @@ const fr: PeakPitch = {
     description: 'Outil en ligne pour préparer soi-même un dossier de prêt immobilier selon la méthode d’un courtier. Le client prépare lui-même son dossier, à titre personnel, en SCI ou via une société, et le présente selon la méthode d’un courtier : questionnaire guidé en 8 étapes, simulations, note de synthèse et annexe, liste de pièces par intervenant et présentation corporate bancaire. Sans mandat, sans dépôt de pièces ; le client présente lui-même son dossier.',
     offre: 'Un projet, une génération des trois livrables',
   },
-  libelles: { promesse: 'CE QUE VOUS GARDEZ, CE QUE LE CABINET APPORTE', livrables: 'LES TROIS LIVRABLES', pourQui: 'POUR QUELS PROJETS', etapes: 'COMMENT ÇA MARCHE', limites: 'Ce que PEAK PITCH ne fait pas', faq: 'Questions fréquentes', faqTitre: 'En bref.', guides: 'Pour aller plus loin', accueil: 'Accueil' },
+  libelles: { promesse: 'CE QUE VOUS GARDEZ, CE QUE LE CABINET APPORTE', livrables: 'LES TROIS LIVRABLES', pourQui: 'Pour quels projets', etapes: 'Comment ça marche', limites: 'Ce que PEAK PITCH ne fait pas', faq: 'Questions fréquentes', faqTitre: 'En bref.', guides: 'Pour aller plus loin', accueil: 'Accueil' },
 };
 
 const en: PeakPitch = {
   titre: 'Prepare a French Mortgage Application | PEAK PITCH',
   description: 'Prepare your French mortgage application with PEAK PITCH. Get a summary, document checklist and bank presentation for €99. The tool and PDFs are in French.',
-  eyebrow: 'PEAK PITCH / BANK APPLICATION PREPARATION',
+  eyebrow: 'PEAK PITCH',
   h1: 'Your application.<br/>Presented the way<br/>banks expect it.',
   intro: 'PEAK PITCH is PEAK FUNDING’s online tool for preparing your own French mortgage application for a home, a rental property or a purchase through an SCI. You stay in control of your application; the tool applies the firm’s professional expertise, the way its brokers structure and present a file to a credit committee, and gives you three documents ready to present. €99 per project. The service and its deliverables are currently in French.',
   promesse: {
@@ -142,8 +142,8 @@ const en: PeakPitch = {
     eyebrow: '1 PROJECT / 3 DELIVERABLES',
     titre: 'Your PEAK PITCH access',
     mentions: ['One-off payment. No subscription.', 'Service and deliverables in French.'],
-    points: ['Guided 8-step questionnaire', 'Simulations and accounts analysis', 'Three separate PDF deliverables', 'No mandate, no document upload', 'Resume with a personal link'],
-    bouton: 'Go to secure payment (French) ↗',
+    points: ['A guided 8-step questionnaire, simulations and accounts analysis, then three separate PDF deliverables. No mandate, no document upload; you resume your application with a personal link.'],
+    bouton: 'Go to secure payment (French)',
     ouverture: 'Payment will be available when the service opens.',
     secondaire: 'The summary and terms of sale are shown before any payment.',
   },
@@ -162,7 +162,7 @@ const en: PeakPitch = {
     description: 'Online tool for preparing your own mortgage application with a broker’s method. The client prepares their own French mortgage application, personally, through an SCI or a company, and presents it with a broker’s method: guided 8-step questionnaire, simulations, summary note and appendix, document checklist per party and corporate bank presentation. No mandate, no document upload; the client presents the application. Service in French.',
     offre: 'One project, one generation of the three deliverables',
   },
-  libelles: { promesse: 'WHAT YOU KEEP, WHAT THE FIRM BRINGS', livrables: 'THE THREE DELIVERABLES', pourQui: 'WHICH PROJECTS', etapes: 'HOW IT WORKS', limites: 'What PEAK PITCH does not do', faq: 'Frequently asked questions', faqTitre: 'In short.', guides: 'Further reading', accueil: 'Home' },
+  libelles: { promesse: 'WHAT YOU KEEP, WHAT THE FIRM BRINGS', livrables: 'THE THREE DELIVERABLES', pourQui: 'Which projects', etapes: 'How it works', limites: 'What PEAK PITCH does not do', faq: 'Frequently asked questions', faqTitre: 'In short.', guides: 'Further reading', accueil: 'Home' },
 };
 
 export const peakPitch = (lang: Lang) => (lang === 'fr' ? fr : en);

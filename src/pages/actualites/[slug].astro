@@ -62,8 +62,7 @@ const schema = [
       <div class="prose-pf article-content [&>h2:first-child]:mt-0" set:html={document.html} />
       {faq.length > 0 && (
         <section class="mt-14 border-t border-trait pt-10" aria-labelledby="faq-article">
-          <p class="eyebrow">Questions fréquentes</p>
-          <h2 id="faq-article" class="titre mt-3">En bref.</h2>
+          <h2 id="faq-article" class="titre">En bref.</h2>
           <div class="mt-6 divide-y divide-trait border-y border-trait">
             {faq.map((q) => (
               <details class="group py-5">
@@ -77,16 +76,16 @@ const schema = [
       <p class="donnee mt-12 rounded-carte bg-blanc p-6 text-[12.5px] leading-relaxed text-gris">
         Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Contenu informatif, ne constituant pas un conseil personnalisé.
       </p>
-      {lienPitch && <p class="corps mt-7"><a href="/peak-pitch/" class="underline underline-offset-4">Préparer mon dossier de prêt immobilier avec PEAK PITCH ↗</a></p>}
+      {lienPitch && <p class="corps mt-7"><a href="/peak-pitch/" class="underline underline-offset-4">Préparer mon dossier de prêt immobilier avec PEAK PITCH</a></p>}
       {assurance
-        ? <div class="mt-7 flex flex-wrap gap-3"><a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener" class="btn-cuivre">Comparer mon assurance emprunteur ↗<span class="sr-only"> (nouvel onglet)</span></a><a href="/expertises/insure/" class="btn-fantome">Découvrir PEAK INSURE</a></div>
-        : <a href="/peak-exchange/" class="btn-cuivre mt-7">RDV PEAK EXCHANGE · 299 € TTC ↗</a>}
-      {livreOuvert && <p class="corps mt-5"><a href="/livre/" class="underline underline-offset-4">{`Lire le guide « ${livre.title} » · ${ebookPrice('fr')}`} ↗</a></p>}
+        ? <div class="mt-7 flex flex-wrap gap-3"><a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener" class="btn-cuivre">Comparer mon assurance emprunteur<span class="sr-only"> (nouvel onglet)</span></a><a href="/expertises/insure/" class="btn-fantome">Découvrir PEAK INSURE</a></div>
+        : <a href="/peak-exchange/" class="btn-cuivre mt-7">RDV PEAK EXCHANGE · 299 € TTC</a>}
+      {livreOuvert && <p class="corps mt-5"><a href="/livre/" class="underline underline-offset-4">{`Lire le guide « ${livre.title} » · ${ebookPrice('fr')}`}</a></p>}
       </div>
     </div>
     <section class="mt-16 border-t border-trait pt-10" aria-labelledby="suite-lecture">
-      <div class="flex flex-wrap items-end justify-between gap-4"><h2 id="suite-lecture" class="titre">Poursuivre la réflexion.</h2><a href="/actualites/" class="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">Toutes les analyses →</a></div>
-      <ul class="mt-8 grid gap-8 md:grid-cols-3">{suggestions.map(a => <li class="border-t border-trait pt-5"><a href={`/actualites/${a.slug}/`} class="group block"><p class="eyebrow">{a.avant[1]}</p><h3 class="sous-titre mt-3 group-hover:underline underline-offset-4">{a.title} <span aria-hidden="true">↗</span></h3></a></li>)}</ul>
+      <div class="flex flex-wrap items-end justify-between gap-4"><h2 id="suite-lecture" class="titre">Poursuivre la réflexion.</h2><a href="/actualites/" class="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">Toutes les analyses</a></div>
+      <ul class="mt-8 grid gap-8 md:grid-cols-3">{suggestions.map(a => <li class="border-t border-trait pt-5"><a href={`/actualites/${a.slug}/`} class="group block"><p class="eyebrow">{a.avant[1]}</p><h3 class="sous-titre mt-3 group-hover:underline underline-offset-4">{a.title}</h3></a></li>)}</ul>
     </section>
   </article>
 </Base>

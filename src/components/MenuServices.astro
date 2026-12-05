@@ -6,7 +6,7 @@ const lang=langCourante(Astro.currentLocale),en=lang==='en';
 <details data-services class="services-menu relative hidden xl:block">
  <summary class="services-trigger">{en?'Our services':'Nos services'}<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
  <nav aria-label={en?'Our services':'Nos services'} class="services-panel">
-  {services(lang).map((item,i)=><a href={localiser(item.path,lang)} class="service-link"><span class="service-number" aria-hidden="true">0{i+1}</span><span><strong>{item.name}</strong><small>{item.detail}</small><span class="service-price">{item.price}</span></span><span class="service-arrow" aria-hidden="true">↗</span></a>)}
+  {services(lang).map((item,i)=><a href={localiser(item.path,lang)} class="service-link"><span><strong>{item.name}</strong><small>{item.detail}</small><span class="service-price">{item.price}</span></span></a>)}
  </nav>
 </details>
 <style>

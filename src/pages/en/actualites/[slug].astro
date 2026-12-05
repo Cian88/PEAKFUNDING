@@ -62,8 +62,7 @@ const schema = [
       <div class="prose-pf article-content [&>h2:first-child]:mt-0" set:html={document.html} />
       {faq.length > 0 && (
         <section class="mt-14 border-t border-trait pt-10" aria-labelledby="faq-article">
-          <p class="eyebrow">Frequently asked</p>
-          <h2 id="faq-article" class="titre mt-3">In short.</h2>
+          <h2 id="faq-article" class="titre">In short.</h2>
           <div class="mt-6 divide-y divide-trait border-y border-trait">
             {faq.map((q) => (
               <details class="group py-5">
@@ -77,16 +76,16 @@ const schema = [
       <p class="donnee mt-12 rounded-carte bg-blanc p-6 text-[12.5px] leading-relaxed text-gris">
         A loan commits you and must be repaid. Check your repayment capacity before committing. Informative content, not personalised advice.
       </p>
-      {lienPitch && <p class="corps mt-7"><a href="/en/peak-pitch/" class="underline underline-offset-4">Prepare your own mortgage application with PEAK PITCH ↗</a></p>}
+      {lienPitch && <p class="corps mt-7"><a href="/en/peak-pitch/" class="underline underline-offset-4">Prepare your own mortgage application with PEAK PITCH</a></p>}
       {assurance
-        ? <div class="mt-7 flex flex-wrap gap-3"><a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener" class="btn-cuivre">Compare my borrower insurance ↗<span class="sr-only"> (new tab)</span></a><a href="/en/expertises/insure/" class="btn-fantome">Discover PEAK INSURE</a></div>
-        : <a href="/en/peak-exchange/" class="btn-cuivre mt-7">Book PEAK EXCHANGE · €299 incl. VAT ↗</a>}
-      {livreOuvert && <p class="corps mt-5"><a href="/en/livre/" class="underline underline-offset-4">{`Read the guide “${livre.title}” · ${ebookPrice('en')}`} ↗</a></p>}
+        ? <div class="mt-7 flex flex-wrap gap-3"><a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener" class="btn-cuivre">Compare my borrower insurance<span class="sr-only"> (new tab)</span></a><a href="/en/expertises/insure/" class="btn-fantome">Discover PEAK INSURE</a></div>
+        : <a href="/en/peak-exchange/" class="btn-cuivre mt-7">Book PEAK EXCHANGE · €299 incl. VAT</a>}
+      {livreOuvert && <p class="corps mt-5"><a href="/en/livre/" class="underline underline-offset-4">{`Read the guide “${livre.title}” · ${ebookPrice('en')}`}</a></p>}
       </div>
     </div>
     <section class="mt-16 border-t border-trait pt-10" aria-labelledby="suite-lecture">
-      <div class="flex flex-wrap items-end justify-between gap-4"><h2 id="suite-lecture" class="titre">Keep reading.</h2><a href="/en/actualites/" class="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">All insights →</a></div>
-      <ul class="mt-8 grid gap-8 md:grid-cols-3">{suggestions.map(a => <li class="border-t border-trait pt-5"><a href={`/en/actualites/${a.slug}/`} class="group block"><p class="eyebrow">{a.avant[1]}</p><h3 class="sous-titre mt-3 group-hover:underline underline-offset-4">{a.title} <span aria-hidden="true">↗</span></h3></a></li>)}</ul>
+      <div class="flex flex-wrap items-end justify-between gap-4"><h2 id="suite-lecture" class="titre">Keep reading.</h2><a href="/en/actualites/" class="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">All insights</a></div>
+      <ul class="mt-8 grid gap-8 md:grid-cols-3">{suggestions.map(a => <li class="border-t border-trait pt-5"><a href={`/en/actualites/${a.slug}/`} class="group block"><p class="eyebrow">{a.avant[1]}</p><h3 class="sous-titre mt-3 group-hover:underline underline-offset-4">{a.title}</h3></a></li>)}</ul>
     </section>
   </article>
 </Base>

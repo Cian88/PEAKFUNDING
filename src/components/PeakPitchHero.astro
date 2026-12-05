@@ -8,7 +8,7 @@ const destination = localiser('/peak-pitch/', lang);
 ---
 
 <section class="heros sombre pitch-cinema" data-pitch-cinema aria-labelledby="pitch-accueil-titre">
-  <div class="pitch-cabinet"><p class="eyebrow text-cuivre-clair">PEAK FUNDING</p><h1 id="pitch-accueil-titre">{fr ? 'Cabinet de courtage en financement et assurance emprunteur.' : 'Independent financing and borrower insurance brokerage.'}</h1><h2 class="pitch-film-title">{fr ? 'PEAK PITCH — Votre projet, prêt à présenter.' : 'PEAK PITCH — Your project, ready to present.'}</h2></div>
+  <div class="pitch-cabinet"><h1 id="pitch-accueil-titre">{fr ? 'Cabinet de courtage en financement et assurance emprunteur.' : 'Independent financing and borrower insurance brokerage.'}</h1><h2 class="pitch-film-title">{fr ? 'PEAK PITCH — Votre projet, prêt à présenter.' : 'PEAK PITCH — Your project, ready to present.'}</h2></div>
   <p class="sr-only">{fr ? 'Préparez votre dossier bancaire : note de synthèse et annexe exhaustive, liste des documents par personne et société, présentation bancaire. 99 €, TVA non applicable. Le financement reste soumis à l’accord des banques.' : 'Prepare your banking dossier: summary and comprehensive appendix, document lists for each person and company, and a banking presentation. €99, VAT not applicable. Financing remains subject to approval by the banks. The film is in French.'}</p>
 
   <div class="pitch-cinema-stage">
@@ -37,10 +37,10 @@ const destination = localiser('/peak-pitch/', lang);
   <div class="pitch-cinema-footer">
     <p>{fr ? 'Courtier indépendant · France entière' : 'Independent broker · Throughout France'}<span>ORIAS n° 24002546 · {fr ? 'Supervision ACPR' : 'ACPR supervision'}</span></p>
     <nav aria-label={fr ? 'Poursuivre sur le site' : 'Continue on the website'}>
-      <a href={localiser('/peak-exchange/',lang)}>{fr ? 'RDV PEAK EXCHANGE' : 'Book PEAK EXCHANGE'} ↗</a>
-      <a href="#simulateur">{fr ? 'Estimer mon budget' : 'Estimate my budget'} ↗</a>
-      <a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener">{fr ? 'Assurance emprunteur' : 'Borrower insurance'} ↗</a>
-      <a href="#expertises">{fr ? 'Le cabinet & ses expertises' : 'Our firm & expertise'} ↓</a>
+      <a href={localiser('/peak-exchange/',lang)}>{fr ? 'RDV PEAK EXCHANGE' : 'Book PEAK EXCHANGE'}</a>
+      <a href="#simulateur">{fr ? 'Estimer mon budget' : 'Estimate my budget'}</a>
+      <a href={ASSURANCE_URL} data-assurance target="_blank" rel="noopener">{fr ? 'Assurance emprunteur' : 'Borrower insurance'}</a>
+      <a href="#expertises">{fr ? 'Le cabinet & ses expertises' : 'Our firm & expertise'}</a>
     </nav>
   </div>
 </section>
